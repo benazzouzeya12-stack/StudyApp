@@ -1,0 +1,101 @@
+﻿namespace StudyApi.Models;
+
+public enum SessionMode { Focus, Pomodoro, Stopwatch }
+public enum SessionStatus { Running, Paused, Completed, Rejected }
+public enum ChallengeType { TimeGoal, SpeedRace, RankingBattle, StreakChallenge }
+
+public class User
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string FirstName { get; set; } = string.Empty;
+    public string LastName { get; set; } = string.Empty;
+    public string Username { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+    public string PasswordHash { get; set; } = string.Empty;
+    public string? Country { get; set; }
+    public string? ProfilePhotoUrl { get; set; }
+    public int Xp { get; set; }
+    public int Level { get; set; } = 1;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public List<StudySession> Sessions { get; set; } = new();
+    public List<Subject> Subjects { get; set; } = new();
+    public List<ChallengeParticipant> Participations { get; set; } = new();
+    public List<UserAchievement> Achievements { get; set; } = new();
+}
+
+public class Subject
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid UserId { get; set; }
+    public User? User { get; set; }
+    public string Name { get; set; } = string.Empty;
+    public string Color { get; set; } = "#4F46E5";
+}
+
+public class StudySession
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid UserId { get; set; }
+    public User? User { get; set; }
+    public Guid? SubjectId { get; set; }
+    public Subject? Subject { get; set; }
+
+    public SessionMode Mode { get; set; }
+    public SessionStatus Status { get; set; } = SessionStatus.Running;
+    public int? TargetMinutes { get; set; }
+
+    public DateTime StartedAt { get; set; } = DateTime.UtcNow;
+    public DateTime? PausedAt { get; set; }
+    public DateTime? EndedAt { get; set; }
+    public int PausedSeconds { get; set; }
+    public int DurationSeconds { get; set; }
+    public bool IsValid { get; set; }
+}
+
+public class Challenge
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid CreatorId { get; set; }
+    public User? Creator { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public ChallengeType Type { get; set; }
+    public int GoalMinutes { get; set; }
+    public DateTime StartDate { get; set; }
+    public DateTime EndDate { get; set; }
+    public DateTime? JoinDeadline { get; set; }
+    public string Code { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+
+    public List<ChallengeParticipant> Participants { get; set; } = new();
+}
+
+public class ChallengeParticipant
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid ChallengeId { get; set; }
+    public Challenge? Challenge { get; set; }
+    public Guid UserId { get; set; }
+    public User? User { get; set; }
+    public DateTime JoinedAt { get; set; } = DateTime.UtcNow;
+    public int ProgressMinutes { get; set; }
+}
+
+public class Achievement
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string Code { get; set; } = string.Empty;
+    public string Name { get; set; } = string.Empty;
+    public string Description { get; set; } = string.Empty;
+    public int XpReward { get; set; }
+    public int RequiredValue { get; set; }
+}
+
+public class UserAchievement
+{
+    public Guid UserId { get; set; }
+    public User? User { get; set; }
+    public Guid AchievementId { get; set; }
+    public Achievement? Achievement { get; set; }
+    public DateTime EarnedAt { get; set; } = DateTime.UtcNow;
+}
