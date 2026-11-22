@@ -44,7 +44,7 @@ public class LeaderboardController(AppDbContext db) : ControllerBase
         }
 
         var rows = await db.StudySessions
-            .Where(s => s.Status == SessionStatus.Completed && s.StartedAt >= startUtc)
+            .Where(s => s.Status == SessionStatus.Completed && s.StartedAt >= startUtc && s.User!.ShowInLeaderboard)
             .GroupBy(s => s.UserId)
             .Select(g => new { UserId = g.Key, Seconds = g.Sum(x => x.DurationSeconds) })
             .OrderByDescending(x => x.Seconds)
@@ -74,3 +74,4 @@ public class LeaderboardController(AppDbContext db) : ControllerBase
         return Ok(new { period = period.ToLowerInvariant(), top, me });
     }
 }
+

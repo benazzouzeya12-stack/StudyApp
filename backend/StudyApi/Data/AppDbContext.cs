@@ -12,6 +12,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<ChallengeParticipant> ChallengeParticipants => Set<ChallengeParticipant>();
     public DbSet<Achievement> Achievements => Set<Achievement>();
     public DbSet<UserAchievement> UserAchievements => Set<UserAchievement>();
+    public DbSet<Friendship> Friendships => Set<Friendship>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -33,6 +34,17 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .HasIndex(p => new { p.ChallengeId, p.UserId }).IsUnique();
 
         b.Entity<Achievement>().HasIndex(a => a.Code).IsUnique();
+
+        b.Entity<User>().Property(u => u.StatsVisibility).HasDefaultValue("Friends");
+        b.Entity<User>().Property(u => u.ShowInLeaderboard).HasDefaultValue(true);
+
+        b.Entity<Friendship>().Property(f => f.Status).HasConversion<string>();
+        b.Entity<Friendship>().HasIndex(f => new { f.RequesterId, f.AddresseeId }).IsUnique();
+        b.Entity<Friendship>().HasOne(f => f.Requester).WithMany()
+            .HasForeignKey(f => f.RequesterId).OnDelete(DeleteBehavior.Cascade);
+        b.Entity<Friendship>().HasOne(f => f.Addressee).WithMany()
+            .HasForeignKey(f => f.AddresseeId).OnDelete(DeleteBehavior.Cascade);
         b.Entity<UserAchievement>().HasKey(ua => new { ua.UserId, ua.AchievementId });
     }
 }
+

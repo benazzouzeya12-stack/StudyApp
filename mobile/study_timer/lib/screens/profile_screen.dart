@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/theme_provider.dart';
 import '../providers/timer_provider.dart';
+import 'privacy_section.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
@@ -131,6 +132,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       ),
                     ),
                     const SizedBox(height: 28),
+                    const PrivacySection(),
+                    const SizedBox(height: 28),
                     Text('Apparence',
                         style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 8),
@@ -177,3 +180,4 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 }
+

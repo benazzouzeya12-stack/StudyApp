@@ -16,6 +16,8 @@ public class User
     public string? ProfilePhotoUrl { get; set; }
     public int Xp { get; set; }
     public int Level { get; set; } = 1;
+    public string StatsVisibility { get; set; } = "Friends";
+    public bool ShowInLeaderboard { get; set; } = true;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
     public List<StudySession> Sessions { get; set; } = new();
@@ -98,4 +100,18 @@ public class UserAchievement
     public Guid AchievementId { get; set; }
     public Achievement? Achievement { get; set; }
     public DateTime EarnedAt { get; set; } = DateTime.UtcNow;
+}
+
+
+public enum FriendStatus { Pending, Accepted }
+
+public class Friendship
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid RequesterId { get; set; }
+    public User? Requester { get; set; }
+    public Guid AddresseeId { get; set; }
+    public User? Addressee { get; set; }
+    public FriendStatus Status { get; set; } = FriendStatus.Pending;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

@@ -4,6 +4,7 @@ import '../providers/auth_provider.dart';
 import '../providers/timer_provider.dart';
 import 'badges_screen.dart';
 import 'challenges_screen.dart';
+import 'friends_screen.dart';
 import 'leaderboard_screen.dart';
 import 'profile_screen.dart';
 import 'stats_screen.dart';
@@ -50,6 +51,8 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: 24),
           _shortcut(Icons.leaderboard, 'Classement',
               'Semaine, mois et general', const LeaderboardScreen()),
+          _shortcut(Icons.people, 'Amis',
+              'Inviter, accepter, classement entre amis', const FriendsScreen()),
           _shortcut(Icons.person, 'Mon profil',
               'Modifier mes infos, theme sombre', const ProfileScreen()),
         ],
@@ -109,3 +112,4 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+
