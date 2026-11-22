@@ -1,4 +1,5 @@
-﻿$base = "http://localhost:5094"
+﻿param([string]$BaseUrl = "http://localhost:5094")
+$base = $BaseUrl
 $script:pass = 0
 $script:fail = 0
 
@@ -117,3 +118,4 @@ Write-Host ""
 $color = "Green"
 if ($script:fail -gt 0) { $color = "Red" }
 Write-Host "Resultat: $($script:pass) reussis, $($script:fail) echoues" -ForegroundColor $color
+

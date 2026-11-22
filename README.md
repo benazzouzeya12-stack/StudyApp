@@ -112,3 +112,19 @@ powershell -ExecutionPolicy Bypass -File tests\api-tests.ps1
   assistant IA : prevus en versions V2 / V3 du cahier des charges.
 - Pour un deploiement reel : changer le mot de passe PostgreSQL et la cle JWT (appsettings.json),
   activer HTTPS, ajouter Redis / SignalR si necessaire.
+
+## Deploiement sur un serveur local (Docker)
+
+Le backend, PostgreSQL et un reverse proxy Nginx tournent dans Docker, sans Cloud.
+
+~~~powershell
+docker compose -p studyserver -f docker-compose.server.yml up -d --build
+~~~
+
+- API via Nginx : http://IP_DU_SERVEUR:8088 (Swagger : /swagger)
+- Les migrations de la base sont appliquees automatiquement au demarrage de l'API
+- Secrets : variables DB_PASSWORD et JWT_KEY (fichier .env a la racine), a changer en production
+- Sauvegarde : `scripts\backup.ps1` (pg_dump dans le dossier backups, 14 copies conservees)
+- Restauration : `scripts\restore.ps1 -File backups\studydb_XXXX.dump`
+- Acces hors etablissement : non disponible par defaut, utiliser un VPN plutot que d'exposer les ports
+- Application mobile : `flutter build apk --release --dart-define=API_URL=http://IP_DU_SERVEUR:8088`

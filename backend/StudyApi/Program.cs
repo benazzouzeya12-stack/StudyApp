@@ -40,6 +40,7 @@ var app = builder.Build();
 using (var scope = app.Services.CreateScope())
 {
     var seedDb = scope.ServiceProvider.GetRequiredService<StudyApi.Data.AppDbContext>();
+    seedDb.Database.Migrate();
     if (!seedDb.Achievements.Any())
     {
         seedDb.Achievements.AddRange(
@@ -61,6 +62,7 @@ app.UseAuthorization();
 
 app.MapControllers();
 app.Run();
+
 
 
 
