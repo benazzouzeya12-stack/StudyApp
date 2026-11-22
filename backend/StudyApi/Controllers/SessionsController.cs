@@ -134,6 +134,150 @@ public class SessionsController(AppDbContext db) : ControllerBase
         return Ok(items.Select(ToDto));
     }
 
+    private static object R(string type, bool ok, string? error = null) => new { type, ok, error };
+
+    private async Task<StudySession?> FindByKey(string? key)
+    {
+        if (!DateTime.TryParse(key, System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.AdjustToUniversal |
+                System.Globalization.DateTimeStyles.AssumeUniversal, out var k))
+            return null;
+        var lo = k.AddMilliseconds(-1);
+        var hi = k.AddMilliseconds(1);
+        return await db.StudySessions.Include(s => s.Subject)
+            .FirstOrDefaultAsync(s => s.UserId == UserId && s.StartedAt >= lo && s.StartedAt <= hi);
+    }
+
+    // Synchronisation des evenements enregistres hors ligne (idempotent)
+    [HttpPost("sync")]
+    public async Task<IActionResult> Sync(SyncRequest req)
+    {
+        var results = new List<object>();
+        SessionDto? lastStopped = null;
+        var now = DateTime.UtcNow;
+
+        foreach (var ev in (req.Events ?? new List<SyncEvent>()).Take(200))
+        {
+            var type = (ev.Type ?? "").Trim().ToLowerInvariant();
+            var at = ev.At.Kind == DateTimeKind.Utc ? ev.At
+                   : ev.At.Kind == DateTimeKind.Local ? ev.At.ToUniversalTime()
+                   : DateTime.SpecifyKind(ev.At, DateTimeKind.Utc);
+            at = new DateTime(at.Ticks - at.Ticks % 10, DateTimeKind.Utc);
+
+            // RG03: coherence des horodatages
+            if (at > now.AddSeconds(60) || at < now.AddHours(-48))
+            {
+                results.Add(R(type, false, "Horodatage invalide."));
+                continue;
+            }
+
+            if (type == "start")
+            {
+                var lo = at.AddMilliseconds(-1);
+                var hi = at.AddMilliseconds(1);
+                if (await db.StudySessions.AnyAsync(s => s.UserId == UserId && s.StartedAt >= lo && s.StartedAt <= hi))
+                {
+                    results.Add(R(type, true));   // deja enregistre
+                    continue;
+                }
+                if (await GetActive() is not null)
+                {
+                    results.Add(R(type, false, "Une seance est deja en cours."));
+                    continue;
+                }
+                if (ev.TargetMinutes is < 1 or > 720)
+                {
+                    results.Add(R(type, false, "Duree cible invalide."));
+                    continue;
+                }
+                if (ev.SubjectId is not null &&
+                    !await db.Subjects.AnyAsync(s => s.Id == ev.SubjectId && s.UserId == UserId))
+                {
+                    results.Add(R(type, false, "Matiere introuvable."));
+                    continue;
+                }
+                db.StudySessions.Add(new StudySession
+                {
+                    UserId = UserId,
+                    SubjectId = ev.SubjectId,
+                    Mode = ev.Mode ?? SessionMode.Focus,
+                    TargetMinutes = ev.TargetMinutes,
+                    Status = SessionStatus.Running,
+                    StartedAt = at
+                });
+                await db.SaveChangesAsync();
+                results.Add(R(type, true));
+            }
+            else if (type is "pause" or "resume" or "stop")
+            {
+                var s = await FindByKey(ev.Key);
+                if (s is null)
+                {
+                    results.Add(R(type, false, "Seance introuvable."));
+                    continue;
+                }
+
+                if (type == "pause")
+                {
+                    if (s.Status != SessionStatus.Running) { results.Add(R(type, true)); continue; }
+                    if (at < s.StartedAt) { results.Add(R(type, false, "Horodatage incoherent.")); continue; }
+                    s.Status = SessionStatus.Paused;
+                    s.PausedAt = at;
+                }
+                else if (type == "resume")
+                {
+                    if (s.Status != SessionStatus.Paused) { results.Add(R(type, true)); continue; }
+                    if (at < s.PausedAt) { results.Add(R(type, false, "Horodatage incoherent.")); continue; }
+                    s.PausedSeconds += (int)(at - s.PausedAt!.Value).TotalSeconds;
+                    s.PausedAt = null;
+                    s.Status = SessionStatus.Running;
+                }
+                else
+                {
+                    if (s.Status is SessionStatus.Completed or SessionStatus.Rejected)
+                    {
+                        results.Add(R(type, true));   // deja termine: pas de double comptage
+                        continue;
+                    }
+                    var end = s.Status == SessionStatus.Paused ? s.PausedAt!.Value : at;
+                    if (end < s.StartedAt) { results.Add(R(type, false, "Horodatage incoherent.")); continue; }
+
+                    var seconds = (int)(end - s.StartedAt).TotalSeconds - s.PausedSeconds;
+                    s.PausedAt = null;
+                    s.EndedAt = end;
+                    s.DurationSeconds = Math.Max(seconds, 0);
+                    s.IsValid = seconds >= MinValidSeconds && seconds <= MaxValidSeconds;
+                    s.Status = s.IsValid ? SessionStatus.Completed : SessionStatus.Rejected;
+                    if (s.IsValid)
+                    {
+                        var user = await db.Users.FindAsync(UserId);
+                        if (user is not null)
+                        {
+                            user.Xp += seconds / 60;
+                            user.Level = 1 + user.Xp / 100;
+                        }
+                    }
+                    lastStopped = ToDto(s);
+                }
+                await db.SaveChangesAsync();
+                results.Add(R(type, true));
+            }
+            else
+            {
+                results.Add(R(type, false, "Evenement inconnu."));
+            }
+        }
+
+        var current = await GetActive();
+        return Ok(new
+        {
+            results,
+            current = current is null ? null : ToDto(current),
+            lastStopped,
+            serverNow = DateTime.UtcNow
+        });
+    }
+
     private static SessionDto ToDto(StudySession s)
     {
         var now = DateTime.UtcNow;
@@ -148,3 +292,4 @@ public class SessionsController(AppDbContext db) : ControllerBase
             Math.Max(elapsed, 0), s.PausedSeconds, s.IsValid, now);
     }
 }
+

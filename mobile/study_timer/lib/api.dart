@@ -14,7 +14,10 @@ class Api {
   static final Api instance = Api._();
 
   // Emulateur Android: 10.0.2.2 = le PC. Autre: localhost.
+  static const _customUrl = String.fromEnvironment('API_URL');
+
   static String get baseUrl {
+    if (_customUrl.isNotEmpty) return _customUrl;
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
       return 'http://10.0.2.2:5094';
     }
@@ -55,3 +58,4 @@ String errorMessage(Object e) {
   }
   return e.toString();
 }
+

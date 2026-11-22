@@ -109,7 +109,21 @@ class _TimerScreenState extends State<TimerScreen> {
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 420),
-            child: t.hasSession ? _active(t) : _setup(t),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (t.pendingCount > 0)
+                  Card(
+                    color: Colors.orange.shade50,
+                    child: ListTile(
+                      dense: true,
+                      leading: const Icon(Icons.cloud_off, color: Colors.orange),
+                      title: Text('${t.pendingCount} action(s) en attente de synchronisation'),
+                    ),
+                  ),
+                t.hasSession ? _active(t) : _setup(t),
+              ],
+            ),
           ),
         ),
       ),
@@ -138,7 +152,7 @@ class _TimerScreenState extends State<TimerScreen> {
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
-            children: [15, 25, 45, 60, 90]
+            children: [1, 15, 25, 45, 60, 90]
                 .map((m) => ChoiceChip(
                       label: Text('$m'),
                       selected: _target == m,
@@ -304,5 +318,7 @@ class _TimerScreenState extends State<TimerScreen> {
     );
   }
 }
+
+
 
 

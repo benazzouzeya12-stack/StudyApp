@@ -1,12 +1,14 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'providers/auth_provider.dart';
+import 'services/notification_service.dart';
 import 'providers/timer_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/login_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await NotificationService.instance.init();
   final auth = AuthProvider();
   await auth.init();
   runApp(MultiProvider(
@@ -35,3 +37,4 @@ class StudyApp extends StatelessWidget {
     );
   }
 }
+
