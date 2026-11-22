@@ -53,9 +53,21 @@ class AuthProvider extends ChangeNotifier {
     } catch (_) {}
   }
 
+  Future<String?> updateProfile(Map<String, dynamic> data) async {
+    try {
+      final r = await Api.instance.dio.put('/api/users/profile', data: data);
+      user = Map<String, dynamic>.from(r.data);
+      notifyListeners();
+      return null;
+    } catch (e) {
+      return errorMessage(e);
+    }
+  }
+
   Future<void> logout() async {
     await Api.instance.setToken(null);
     user = null;
     notifyListeners();
   }
 }
+

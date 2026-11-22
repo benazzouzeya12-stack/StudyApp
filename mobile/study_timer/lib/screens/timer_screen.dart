@@ -114,7 +114,7 @@ class _TimerScreenState extends State<TimerScreen> {
               children: [
                 if (t.pendingCount > 0)
                   Card(
-                    color: Colors.orange.shade50,
+                    color: Colors.orange.withOpacity(0.15),
                     child: ListTile(
                       dense: true,
                       leading: const Icon(Icons.cloud_off, color: Colors.orange),
@@ -211,7 +211,7 @@ class _TimerScreenState extends State<TimerScreen> {
     final valid = r['isValid'] == true;
     final minutes = ((r['elapsedSeconds'] as num?)?.toInt() ?? 0) ~/ 60;
     return Card(
-      color: valid ? Colors.green.shade50 : Colors.orange.shade50,
+      color: valid ? Colors.green.withOpacity(0.15) : Colors.orange.withOpacity(0.15),
       child: ListTile(
         leading: Icon(valid ? Icons.check_circle : Icons.info,
             color: valid ? Colors.green : Colors.orange),
@@ -318,6 +318,7 @@ class _TimerScreenState extends State<TimerScreen> {
     );
   }
 }
+
 
 
 
