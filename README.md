@@ -141,3 +141,9 @@ docker compose -p studyserver -f docker-compose.server.yml up -d --build
 
 Le chat des Study Rooms utilise une interrogation reguliere du serveur (toutes les 3 secondes),
 adaptee au reseau local. SignalR reste une evolution possible.
+
+## Tests
+
+Le script `tests\api-tests.ps1` exécute 46 tests automatiques de l'API
+(authentification, séances, synchronisation hors ligne, challenges, Study Rooms, planificateur, badges).
+Résultat : 46 réussis, 0 échoués, en développement (port 5094) et sur le serveur Docker (port 8088).
