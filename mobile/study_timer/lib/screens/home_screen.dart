@@ -5,6 +5,7 @@ import '../providers/timer_provider.dart';
 import 'badges_screen.dart';
 import 'challenges_screen.dart';
 import 'friends_screen.dart';
+import 'planner_screen.dart';
 import 'leaderboard_screen.dart';
 import 'profile_screen.dart';
 import 'rooms_screen.dart';
@@ -56,6 +57,9 @@ class _HomeScreenState extends State<HomeScreen> {
               'Inviter, accepter, classement entre amis', const FriendsScreen()),
           _shortcut(Icons.groups, 'Study Rooms',
               'Etudie avec les autres, chat en direct', const RoomsScreen()),
+          _shortcut(Icons.event_note, 'Planificateur',
+              'Taches, calendrier, retards',
+              PlannerScreen(onStarted: () => setState(() => _index = 1))),
           _shortcut(Icons.person, 'Mon profil',
               'Modifier mes infos, theme sombre', const ProfileScreen()),
         ],
@@ -115,5 +119,6 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+
 
 

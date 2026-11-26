@@ -253,7 +253,7 @@ class TimerProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> start(String mode, String? subjectId, int? targetMinutes) async {
+  Future<void> start(String mode, String? subjectId, int? targetMinutes, [String? taskId]) async {
     if (session != null) {
       error = 'Une seance est deja en cours.';
       notifyListeners();
@@ -265,6 +265,7 @@ class TimerProvider extends ChangeNotifier {
       'mode': mode,
       'subjectId': subjectId,
       'targetMinutes': targetMinutes,
+      'taskId': taskId,
     });
   }
 
@@ -372,3 +373,4 @@ class TimerProvider extends ChangeNotifier {
     super.dispose();
   }
 }
+
