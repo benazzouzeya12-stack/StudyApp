@@ -14,6 +14,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<UserAchievement> UserAchievements => Set<UserAchievement>();
     public DbSet<Friendship> Friendships => Set<Friendship>();
     public DbSet<StudyTask> StudyTasks => Set<StudyTask>();
+    public DbSet<StudyRoom> StudyRooms => Set<StudyRoom>();
+    public DbSet<RoomParticipant> RoomParticipants => Set<RoomParticipant>();
+    public DbSet<RoomMessage> RoomMessages => Set<RoomMessage>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -49,6 +52,18 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             .HasForeignKey(s => s.TaskId).OnDelete(DeleteBehavior.SetNull);
 
         b.Entity<Friendship>().Property(f => f.Status).HasConversion<string>();
+
+        b.Entity<StudyRoom>().HasIndex(r => r.Code).IsUnique();
+        b.Entity<RoomParticipant>().HasKey(p => new { p.RoomId, p.UserId });
+        b.Entity<RoomParticipant>().HasOne(p => p.Room).WithMany(r => r.Participants)
+            .HasForeignKey(p => p.RoomId).OnDelete(DeleteBehavior.Cascade);
+        b.Entity<RoomParticipant>().HasOne(p => p.User).WithMany()
+            .HasForeignKey(p => p.UserId).OnDelete(DeleteBehavior.Cascade);
+        b.Entity<RoomMessage>().HasIndex(m => new { m.RoomId, m.Id });
+        b.Entity<RoomMessage>().HasOne(m => m.Room).WithMany()
+            .HasForeignKey(m => m.RoomId).OnDelete(DeleteBehavior.Cascade);
+        b.Entity<RoomMessage>().HasOne(m => m.User).WithMany()
+            .HasForeignKey(m => m.UserId).OnDelete(DeleteBehavior.Cascade);
         b.Entity<Friendship>().HasIndex(f => new { f.RequesterId, f.AddresseeId }).IsUnique();
         b.Entity<Friendship>().HasOne(f => f.Requester).WithMany()
             .HasForeignKey(f => f.RequesterId).OnDelete(DeleteBehavior.Cascade);
@@ -57,5 +72,6 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
         b.Entity<UserAchievement>().HasKey(ua => new { ua.UserId, ua.AchievementId });
     }
 }
+
 
 

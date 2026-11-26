@@ -7,6 +7,7 @@ import 'challenges_screen.dart';
 import 'friends_screen.dart';
 import 'leaderboard_screen.dart';
 import 'profile_screen.dart';
+import 'rooms_screen.dart';
 import 'stats_screen.dart';
 import 'timer_screen.dart';
 
@@ -53,6 +54,8 @@ class _HomeScreenState extends State<HomeScreen> {
               'Semaine, mois et general', const LeaderboardScreen()),
           _shortcut(Icons.people, 'Amis',
               'Inviter, accepter, classement entre amis', const FriendsScreen()),
+          _shortcut(Icons.groups, 'Study Rooms',
+              'Etudie avec les autres, chat en direct', const RoomsScreen()),
           _shortcut(Icons.person, 'Mon profil',
               'Modifier mes infos, theme sombre', const ProfileScreen()),
         ],
@@ -112,4 +115,5 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+
 

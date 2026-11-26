@@ -135,3 +135,34 @@ public class StudyTask
     public DateTime? CompletedAt { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
+
+public class StudyRoom
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public string Name { get; set; } = string.Empty;
+    public string Code { get; set; } = string.Empty;
+    public bool IsPublic { get; set; }
+    public Guid OwnerId { get; set; }
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+    public List<RoomParticipant> Participants { get; set; } = new();
+}
+
+public class RoomParticipant
+{
+    public Guid RoomId { get; set; }
+    public StudyRoom? Room { get; set; }
+    public Guid UserId { get; set; }
+    public User? User { get; set; }
+    public DateTime JoinedAt { get; set; } = DateTime.UtcNow;
+}
+
+public class RoomMessage
+{
+    public long Id { get; set; }
+    public Guid RoomId { get; set; }
+    public StudyRoom? Room { get; set; }
+    public Guid UserId { get; set; }
+    public User? User { get; set; }
+    public string Text { get; set; } = string.Empty;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+}

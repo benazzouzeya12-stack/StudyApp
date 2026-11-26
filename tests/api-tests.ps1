@@ -108,6 +108,27 @@ Check "Code inconnu (404)" ($joinBad.Code -eq 404)
 $rank = Call "GET" "/api/challenges/$($ch.Data.id)/ranking" $null $token
 Check "Classement (2 participants)" ($rank.Code -eq 200 -and @($rank.Data.ranking).Count -eq 2)
 
+Write-Host "=== Study Rooms ===" -ForegroundColor Cyan
+$room = Call "POST" "/api/rooms" @{ name = "Revision"; isPublic = $false } $token
+Check "Rooms: creation (200, code a 6 caracteres)" ($room.Code -eq 200 -and $room.Data.code.Length -eq 6)
+$notMember = Call "GET" "/api/rooms/$($room.Data.id)" $null $token2
+Check "Rooms: acces refuse aux non-membres (403)" ($notMember.Code -eq 403)
+$rj = Call "POST" "/api/rooms/join-by-code" @{ code = $room.Data.code } $token2
+Check "Rooms: rejoindre par code (200)" ($rj.Code -eq 200)
+$rj2 = Call "POST" "/api/rooms/join-by-code" @{ code = $room.Data.code } $token2
+Check "Rooms: rejoindre deux fois (409)" ($rj2.Code -eq 409)
+$msg = Call "POST" "/api/rooms/$($room.Data.id)/messages" @{ text = "Salut tout le monde" } $token2
+Check "Rooms: envoi d'un message (200)" ($msg.Code -eq 200)
+$emptyMsg = Call "POST" "/api/rooms/$($room.Data.id)/messages" @{ text = "   " } $token2
+Check "Rooms: message vide refuse (400)" ($emptyMsg.Code -eq 400)
+$msgs = Call "GET" "/api/rooms/$($room.Data.id)/messages" $null $token
+Check "Rooms: lecture des messages" ($msgs.Code -eq 200 -and @($msgs.Data).Count -eq 1 -and @($msgs.Data)[0].text -eq "Salut tout le monde")
+$det = Call "GET" "/api/rooms/$($room.Data.id)" $null $token
+Check "Rooms: 2 participants avec statut" ($det.Code -eq 200 -and @($det.Data.participants).Count -eq 2 -and @($det.Data.participants)[0].status)
+$lv = Call "POST" "/api/rooms/$($room.Data.id)/leave" $null $token2
+Check "Rooms: quitter la salle (200)" ($lv.Code -eq 200)
+$afterLeave = Call "GET" "/api/rooms/$($room.Data.id)/messages" $null $token2
+Check "Rooms: plus d'acces apres avoir quitte (403)" ($afterLeave.Code -eq 403)
 Write-Host "=== Badges ===" -ForegroundColor Cyan
 $chk = Call "POST" "/api/achievements/check" $null $token
 Check "Attribution automatique des badges (200)" ($chk.Code -eq 200)
@@ -118,4 +139,5 @@ Write-Host ""
 $color = "Green"
 if ($script:fail -gt 0) { $color = "Red" }
 Write-Host "Resultat: $($script:pass) reussis, $($script:fail) echoues" -ForegroundColor $color
+
 

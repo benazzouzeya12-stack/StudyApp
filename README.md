@@ -128,3 +128,16 @@ docker compose -p studyserver -f docker-compose.server.yml up -d --build
 - Restauration : `scripts\restore.ps1 -File backups\studydb_XXXX.dump`
 - Acces hors etablissement : non disponible par defaut, utiliser un VPN plutot que d'exposer les ports
 - Application mobile : `flutter build apk --release --dart-define=API_URL=http://IP_DU_SERVEUR:8088`
+
+## Fonctions sociales et organisation (V2)
+
+| Fonction | Endpoints principaux |
+|---|---|
+| Amis, invitations, classement entre amis | /api/friends, /api/friends/invite, /api/friends/leaderboard/{period} |
+| Confidentialite (RG07) | /api/users/privacy (statistiques : moi seulement / amis / tout le monde) |
+| Classements semaine / mois / general | /api/leaderboard/{weekly, monthly, all} |
+| Planificateur (taches, priorites, retards, seance liee) | /api/tasks |
+| Study Rooms (statuts en etude / en pause / hors ligne) et chat | /api/rooms, /api/rooms/{id}/messages |
+
+Le chat des Study Rooms utilise une interrogation reguliere du serveur (toutes les 3 secondes),
+adaptee au reseau local. SignalR reste une evolution possible.
