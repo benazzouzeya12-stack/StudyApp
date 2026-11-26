@@ -36,10 +36,15 @@ public class SessionsController(AppDbContext db) : ControllerBase
             !await db.Subjects.AnyAsync(s => s.Id == req.SubjectId && s.UserId == UserId))
             return BadRequest(new { error = "Matiere introuvable." });
 
+        if (req.TaskId is not null &&
+            !await db.StudyTasks.AnyAsync(x => x.Id == req.TaskId && x.UserId == UserId))
+            return BadRequest(new { error = "Tache introuvable." });
+
         var session = new StudySession
         {
             UserId = UserId,
             SubjectId = req.SubjectId,
+            TaskId = req.TaskId,
             Mode = req.Mode,
             TargetMinutes = req.TargetMinutes,
             Status = SessionStatus.Running,
@@ -200,6 +205,7 @@ public class SessionsController(AppDbContext db) : ControllerBase
                 {
                     UserId = UserId,
                     SubjectId = ev.SubjectId,
+                    TaskId = (ev.TaskId is not null && await db.StudyTasks.AnyAsync(x => x.Id == ev.TaskId && x.UserId == UserId)) ? ev.TaskId : null,
                     Mode = ev.Mode ?? SessionMode.Focus,
                     TargetMinutes = ev.TargetMinutes,
                     Status = SessionStatus.Running,
@@ -289,7 +295,8 @@ public class SessionsController(AppDbContext db) : ControllerBase
         };
         return new SessionDto(s.Id, s.Mode, s.Status, s.SubjectId, s.Subject?.Name,
             s.TargetMinutes, s.StartedAt, s.PausedAt, s.EndedAt,
-            Math.Max(elapsed, 0), s.PausedSeconds, s.IsValid, now);
+            Math.Max(elapsed, 0), s.PausedSeconds, s.IsValid, now, s.TaskId);
     }
 }
+
 

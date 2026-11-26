@@ -53,6 +53,7 @@ public class StudySession
     public int PausedSeconds { get; set; }
     public int DurationSeconds { get; set; }
     public bool IsValid { get; set; }
+    public Guid? TaskId { get; set; }
 }
 
 public class Challenge
@@ -113,5 +114,24 @@ public class Friendship
     public Guid AddresseeId { get; set; }
     public User? Addressee { get; set; }
     public FriendStatus Status { get; set; } = FriendStatus.Pending;
+    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+}
+
+
+public enum TaskPriority { Low, Medium, High }
+
+public class StudyTask
+{
+    public Guid Id { get; set; } = Guid.NewGuid();
+    public Guid UserId { get; set; }
+    public User? User { get; set; }
+    public Guid? SubjectId { get; set; }
+    public Subject? Subject { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public DateTime DueAt { get; set; }
+    public int EstimatedMinutes { get; set; } = 30;
+    public TaskPriority Priority { get; set; } = TaskPriority.Medium;
+    public bool IsDone { get; set; }
+    public DateTime? CompletedAt { get; set; }
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }
