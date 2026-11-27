@@ -9,6 +9,7 @@ import 'planner_screen.dart';
 import 'leaderboard_screen.dart';
 import 'profile_screen.dart';
 import 'rooms_screen.dart';
+import 'sounds_screen.dart';
 import 'stats_screen.dart';
 import 'timer_screen.dart';
 
@@ -60,6 +61,8 @@ class _HomeScreenState extends State<HomeScreen> {
           _shortcut(Icons.event_note, 'Planificateur',
               'Taches, calendrier, retards',
               PlannerScreen(onStarted: () => setState(() => _index = 1))),
+          _shortcut(Icons.headphones, 'Ambiances sonores',
+              'Pluie, foret, bruit blanc, lo-fi...', const SoundsScreen()),
           _shortcut(Icons.person, 'Mon profil',
               'Modifier mes infos, theme sombre', const ProfileScreen()),
         ],
@@ -119,6 +122,7 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+
 
 
 
