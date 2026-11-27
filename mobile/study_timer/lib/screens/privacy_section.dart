@@ -421,16 +421,16 @@ class _PrivacySectionState extends State<PrivacySection> {
             ),
           ),
           const SizedBox(height: 18),
-          Row(
+          const Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(
+              Icon(
                 Icons.info_outline_rounded,
                 color: _muted,
                 size: 16,
               ),
-              const SizedBox(width: 8),
-              const Expanded(
+              SizedBox(width: 8),
+              Expanded(
                 child: Text(
                   'Tes préférences sont enregistrées automatiquement après chaque modification.',
                   style: TextStyle(

@@ -121,9 +121,7 @@ class Text extends StatelessWidget {
       softWrap: softWrap);
 }
 
-InputDecoration? _tdec(InputDecoration? d) => d == null
-    ? null
-    : d.copyWith(
+InputDecoration? _tdec(InputDecoration? d) => d?.copyWith(
         labelText: d.labelText == null ? null : tr(d.labelText!),
         hintText: d.hintText == null ? null : tr(d.hintText!),
         helperText: d.helperText == null ? null : tr(d.helperText!),

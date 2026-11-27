@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart'
+﻿import 'package:flutter/material.dart'
     hide
         Text,
         TextField,
@@ -33,19 +33,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   static const bg = Color(0xFF080F1E);
   static const card = Color(0xFF111D30);
-  static const navy = Color(0xFF14233D);
   static const mint = Color(0xFF35E0C1);
   static const coral = Color(0xFFFF806D);
   static const white = Color(0xFFF7FAFC);
   static const muted = Color(0xFF8795AA);
-
-  static const _titles = [
-    'Dashboard',
-    'Focus Timer',
-    'Statistics',
-    'Challenges',
-    'Achievements',
-  ];
 
   Widget _sectionTitle(String title, String subtitle) {
     return Padding(
@@ -696,3 +687,4 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+

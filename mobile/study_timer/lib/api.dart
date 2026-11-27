@@ -53,8 +53,9 @@ String errorMessage(Object e) {
   if (e is DioException) {
     final data = e.response?.data;
     if (data is Map && data['error'] != null) return data['error'].toString();
-    if (e.response == null)
+    if (e.response == null) {
       return 'Serveur inaccessible. Verifie que le backend tourne.';
+    }
     return 'Erreur ${e.response?.statusCode}';
   }
   return e.toString();

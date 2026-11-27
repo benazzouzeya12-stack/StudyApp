@@ -412,9 +412,9 @@ class _FriendsScreenState extends State<FriendsScreen> {
           surfaceTintColor: Colors.transparent,
           elevation: 0,
           titleSpacing: 20,
-          title: Column(
+          title: const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: const [
+            children: [
               Text('Communauté',
                   style: TextStyle(fontSize: 21, fontWeight: FontWeight.w900)),
               SizedBox(height: 2),

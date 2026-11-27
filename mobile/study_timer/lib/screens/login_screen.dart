@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 
@@ -23,7 +23,6 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _hidePassword = true;
 
   static const bg = Color(0xFF080F1E);
-  static const navy = Color(0xFF14233D);
   static const mint = Color(0xFF35E0C1);
   static const coral = Color(0xFFFF806D);
   static const white = Color(0xFFF7FAFC);
@@ -263,8 +262,8 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                 ),
                 const SizedBox(height: 14),
-                Row(
-                  children: const [
+                const Row(
+                  children: [
                     Icon(
                       Icons.bolt_rounded,
                       color: mint,
@@ -305,7 +304,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   size: 49,
                   color: mint.withOpacity(.9),
                 ),
-                Positioned(
+                const Positioned(
                   right: 8,
                   top: 8,
                   child: Icon(
@@ -649,7 +648,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 28),
                       const Center(
                         child: Text(
-                          'MADE FOR YOUR BEST SELF  ✦',
+                          'MADE FOR YOUR BEST SELF  âœ¦',
                           style: TextStyle(
                             color: Color(0xFF59677D),
                             fontSize: 9,
@@ -669,3 +668,4 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+

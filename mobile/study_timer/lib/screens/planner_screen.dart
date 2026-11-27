@@ -343,7 +343,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
                   const SizedBox(height: 7),
                   Row(
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.book_outlined,
                         color: _blue,
                         size: 14,
