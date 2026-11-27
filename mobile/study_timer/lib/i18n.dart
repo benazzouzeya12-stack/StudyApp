@@ -249,8 +249,29 @@ class DropdownButtonFormField<T> extends StatelessWidget {
   final InputDecoration? decoration;
   final List<DropdownMenuItem<T>>? items;
   final ValueChanged<T?>? onChanged;
-  const DropdownButtonFormField(
-      {super.key, this.value, this.decoration, this.items, this.onChanged});
+  final Color? dropdownColor;
+  final TextStyle? style;
+  final bool isExpanded;
+  final Widget? icon;
+  final Color? iconEnabledColor;
+  final String? Function(T?)? validator;
+  final BorderRadius? borderRadius;
+  final Widget? hint;
+  const DropdownButtonFormField({
+    super.key,
+    this.value,
+    this.decoration,
+    this.items,
+    this.onChanged,
+    this.dropdownColor,
+    this.style,
+    this.isExpanded = false,
+    this.icon,
+    this.iconEnabledColor,
+    this.validator,
+    this.borderRadius,
+    this.hint,
+  });
 
   @override
   Widget build(BuildContext context) => m.DropdownButtonFormField<T>(
@@ -258,9 +279,16 @@ class DropdownButtonFormField<T> extends StatelessWidget {
         decoration: _tdec(decoration),
         items: items,
         onChanged: onChanged,
+        dropdownColor: dropdownColor,
+        style: style,
+        isExpanded: isExpanded,
+        icon: icon,
+        iconEnabledColor: iconEnabledColor,
+        validator: validator,
+        borderRadius: borderRadius,
+        hint: hint,
       );
 }
-
 class Tab extends StatelessWidget implements PreferredSizeWidget {
   final String? text;
   final Widget? icon;
@@ -308,4 +336,5 @@ class LangMenu extends StatelessWidget {
     );
   }
 }
+
 

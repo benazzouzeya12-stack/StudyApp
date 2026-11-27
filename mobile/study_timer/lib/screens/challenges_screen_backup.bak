@@ -1,0 +1,1092 @@
+﻿import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import '../i18n.dart';
+import 'package:flutter/services.dart';
+import '../api.dart';
+
+const _bg = Color(0xFF0B1220);
+const _surface = Color(0xFF151F30);
+const _surface2 = Color(0xFF1C293B);
+const _mint = Color(0xFF62E6C1);
+const _muted = Color(0xFF91A1B7);
+
+const _typeLabels = {
+  'TimeGoal': 'Objectif de temps',
+  'SpeedRace': 'Course de vitesse',
+  'RankingBattle': 'Bataille de classement',
+  'StreakChallenge': 'Serie quotidienne',
+};
+
+const _typeHints = {
+  'TimeGoal': 'Atteins un objectif de minutes pendant la periode.',
+  'SpeedRace': 'Le premier a atteindre l\'objectif gagne.',
+  'RankingBattle': 'Classement selon le temps d\'etude total.',
+  'StreakChallenge': 'Etudie au moins X minutes chaque jour.',
+};
+
+const _statusLabels = {
+  'Upcoming': 'A venir',
+  'Active': 'En cours',
+  'Ended': 'Termine',
+};
+
+IconData _typeIcon(String t) {
+  switch (t) {
+    case 'SpeedRace':
+      return Icons.flash_on_rounded;
+    case 'RankingBattle':
+      return Icons.leaderboard_rounded;
+    case 'StreakChallenge':
+      return Icons.local_fire_department_rounded;
+    default:
+      return Icons.flag_rounded;
+  }
+}
+
+String _two(int n) => n.toString().padLeft(2, '0');
+
+String _fmtDate(String iso) {
+  final d = DateTime.parse(iso).toLocal();
+  return '${_two(d.day)}/${_two(d.month)}/${d.year}';
+}
+
+String _goalText(Map<String, dynamic> c) {
+  final goal = c['goalMinutes'];
+  final days = (DateTime.parse(c['endDate'])
+              .difference(DateTime.parse(c['startDate'])).inHours /
+          24)
+      .ceil();
+
+  switch (c['type']) {
+    case 'SpeedRace':
+      return 'Premier a atteindre $goal min';
+    case 'RankingBattle':
+      return 'Classement par temps d\'etude';
+    case 'StreakChallenge':
+      return 'Au moins $goal min par jour pendant $days jours';
+    default:
+      return 'Objectif: $goal min';
+  }
+}
+
+Color _statusColor(String? status) {
+  switch (status) {
+    case 'Active':
+      return _mint;
+    case 'Upcoming':
+      return const Color(0xFFFFC66D);
+    case 'Ended':
+      return const Color(0xFF91A1B7);
+    default:
+      return _muted;
+  }
+}
+
+BoxDecoration _panel({Color color = _surface}) {
+  return BoxDecoration(
+    color: color,
+    borderRadius: BorderRadius.circular(22),
+    border: Border.all(color: Colors.white.withOpacity(0.06)),
+  );
+}
+
+InputDecoration _inputDecoration(String label, {String? hint}) {
+  return InputDecoration(
+    labelText: label,
+    hintText: hint,
+    filled: true,
+    fillColor: _surface2,
+    labelStyle: const TextStyle(color: _muted),
+    hintStyle: const TextStyle(color: _muted),
+    border: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(15),
+      borderSide: BorderSide.none,
+    ),
+    enabledBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(15),
+      borderSide: BorderSide(color: Colors.white.withOpacity(0.07)),
+    ),
+    focusedBorder: OutlineInputBorder(
+      borderRadius: BorderRadius.circular(15),
+      borderSide: const BorderSide(color: _mint, width: 1.4),
+    ),
+  );
+}
+
+// --------------------------------------------------------- LISTE
+
+class ChallengesScreen extends StatefulWidget {
+  const ChallengesScreen({super.key});
+
+  @override
+  State<ChallengesScreen> createState() => _ChallengesScreenState();
+}
+
+class _ChallengesScreenState extends State<ChallengesScreen> {
+  List<Map<String, dynamic>> _items = [];
+  bool _loading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final r = await Api.instance.dio.get('/api/challenges');
+      if (!mounted) return;
+      setState(() {
+        _items = List<Map<String, dynamic>>.from(
+            (r.data as List).map((e) => Map<String, dynamic>.from(e)));
+        _loading = false;
+        _error = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = errorMessage(e);
+        _loading = false;
+      });
+    }
+  }
+
+  void _snack(String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(msg),
+        backgroundColor: _surface2,
+        behavior: SnackBarBehavior.floating,
+      ),
+    );
+  }
+
+  Future<void> _create() async {
+    final ok = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => const CreateChallengeScreen()),
+    );
+    if (ok == true) {
+      _snack('Challenge cree !');
+      _load();
+    }
+  }
+
+  Future<void> _joinByCode() async {
+    final c = TextEditingController();
+    final code = await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        backgroundColor: _surface,
+        title: const Text('Rejoindre un challenge',
+            style: TextStyle(color: Colors.white)),
+        content: TextField(
+          controller: c,
+          autofocus: true,
+          textCapitalization: TextCapitalization.characters,
+          style: const TextStyle(color: Colors.white),
+          decoration: _inputDecoration('Code (6 caracteres)'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('Annuler',
+                style: TextStyle(color: _muted)),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: _mint,
+              foregroundColor: _bg,
+            ),
+            onPressed: () => Navigator.pop(ctx, c.text.trim()),
+            child: const Text('Rejoindre'),
+          ),
+        ],
+      ),
+    );
+    c.dispose();
+
+    if (code == null || code.isEmpty) return;
+
+    try {
+      await Api.instance.dio.post(
+        '/api/challenges/join-by-code',
+        data: {'code': code},
+      );
+      _snack('Tu as rejoint le challenge !');
+      _load();
+    } catch (e) {
+      _snack(errorMessage(e));
+    }
+  }
+
+  Widget _actionButton({
+    required String label,
+    required IconData icon,
+    required VoidCallback onPressed,
+    bool filled = true,
+  }) {
+    return Expanded(
+      child: filled
+          ? FilledButton.icon(
+              onPressed: onPressed,
+              icon: Icon(icon, size: 19),
+              label: Text(label),
+              style: FilledButton.styleFrom(
+                backgroundColor: _mint,
+                foregroundColor: _bg,
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15),
+                ),
+              ),
+            )
+          : OutlinedButton.icon(
+              onPressed: onPressed,
+              icon: Icon(icon, size: 19),
+              label: Text(label),
+              style: OutlinedButton.styleFrom(
+                foregroundColor: _mint,
+                side: const BorderSide(color: _mint),
+                padding: const EdgeInsets.symmetric(vertical: 15),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(15),
+                ),
+              ),
+            ),
+    );
+  }
+
+  Widget _challengeCard(Map<String, dynamic> c) {
+    final type = c['type'] as String? ?? '';
+    final status = c['status'] as String? ?? '';
+    final title = c['title'] as String? ?? 'Challenge';
+    final count = c['participantsCount'] ?? 0;
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 13),
+      decoration: _panel(),
+      child: Material(
+        color: Colors.transparent,
+        borderRadius: BorderRadius.circular(22),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(22),
+          onTap: () async {
+            await Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (_) => ChallengeDetailScreen(
+                  id: c['id'] as String,
+                  title: title,
+                ),
+              ),
+            );
+            _load();
+          },
+          child: Padding(
+            padding: const EdgeInsets.all(17),
+            child: Row(
+              children: [
+                Container(
+                  width: 52,
+                  height: 52,
+                  decoration: BoxDecoration(
+                    color: _mint.withOpacity(0.12),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Icon(_typeIcon(type), color: _mint, size: 25),
+                ),
+                const SizedBox(width: 14),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        _typeLabels[type] ?? type,
+                        style: const TextStyle(color: _muted, fontSize: 12),
+                      ),
+                      const SizedBox(height: 9),
+                      Row(
+                        children: [
+                          Icon(Icons.people_alt_rounded,
+                              size: 14, color: _muted),
+                          const SizedBox(width: 5),
+                          Text(
+                            '$count participant(s)',
+                            style: const TextStyle(
+                                color: _muted, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 9, vertical: 5),
+                      decoration: BoxDecoration(
+                        color: _statusColor(status).withOpacity(0.12),
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                      child: Text(
+                        _statusLabels[status] ?? status,
+                        style: TextStyle(
+                          color: _statusColor(status),
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Icon(Icons.arrow_forward_ios_rounded,
+                        color: _muted, size: 15),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: _bg,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Text(
+                  'Challenges',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 25,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 5),
+                const Text(
+                  'Defie-toi et progresse avec les autres.',
+                  style: TextStyle(color: _muted, fontSize: 13),
+                ),
+                const SizedBox(height: 18),
+                Row(
+                  children: [
+                    _actionButton(
+                      label: 'Creer',
+                      icon: Icons.add_rounded,
+                      onPressed: _create,
+                    ),
+                    const SizedBox(width: 10),
+                    _actionButton(
+                      label: 'Rejoindre',
+                      icon: Icons.login_rounded,
+                      onPressed: _joinByCode,
+                      filled: false,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: _loading
+                ? const Center(
+                    child: CircularProgressIndicator(color: _mint))
+                : RefreshIndicator(
+                    color: _mint,
+                    backgroundColor: _surface,
+                    onRefresh: _load,
+                    child: ListView(
+                      physics: const AlwaysScrollableScrollPhysics(),
+                      padding: const EdgeInsets.fromLTRB(18, 10, 18, 25),
+                      children: [
+                        if (_error != null)
+                          Container(
+                            padding: const EdgeInsets.all(15),
+                            decoration: _panel(),
+                            child: Text(
+                              _error!,
+                              style: const TextStyle(color: Colors.redAccent),
+                            ),
+                          ),
+                        if (_error == null && _items.isEmpty)
+                          Padding(
+                            padding: const EdgeInsets.only(top: 65),
+                            child: Column(
+                              children: [
+                                Container(
+                                  width: 90,
+                                  height: 90,
+                                  decoration: BoxDecoration(
+                                    color: _mint.withOpacity(0.10),
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: const Icon(
+                                    Icons.emoji_events_rounded,
+                                    color: _mint,
+                                    size: 42,
+                                  ),
+                                ),
+                                const SizedBox(height: 20),
+                                const Text(
+                                  'Aucun challenge pour le moment',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                const Text(
+                                  'Cree-en un ou rejoins-en un avec un code.',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(color: _muted),
+                                ),
+                              ],
+                            ),
+                          ),
+                        for (final c in _items) _challengeCard(c),
+                      ],
+                    ),
+                  ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// --------------------------------------------------------- CREATION
+
+class CreateChallengeScreen extends StatefulWidget {
+  const CreateChallengeScreen({super.key});
+
+  @override
+  State<CreateChallengeScreen> createState() =>
+      _CreateChallengeScreenState();
+}
+
+class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
+  final _form = GlobalKey<FormState>();
+  final _title = TextEditingController();
+  final _goal = TextEditingController(text: '300');
+  final _days = TextEditingController(text: '7');
+
+  String _type = 'TimeGoal';
+  bool _busy = false;
+  String? _error;
+
+  @override
+  void dispose() {
+    _title.dispose();
+    _goal.dispose();
+    _days.dispose();
+    super.dispose();
+  }
+
+  String? _intIn(String? v, int min, int max) {
+    final n = int.tryParse(v ?? '');
+    if (n == null || n < min || n > max) return 'Entre $min et $max';
+    return null;
+  }
+
+  Future<void> _submit() async {
+    if (!_form.currentState!.validate()) return;
+
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+
+    try {
+      final start = DateTime.now().toUtc();
+      final end = start.add(Duration(days: int.parse(_days.text)));
+
+      await Api.instance.dio.post('/api/challenges', data: {
+        'title': _title.text.trim(),
+        'type': _type,
+        'goalMinutes': int.parse(_goal.text),
+        'startDate': start.toIso8601String(),
+        'endDate': end.toIso8601String(),
+      });
+
+      if (mounted) Navigator.pop(context, true);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = errorMessage(e);
+        _busy = false;
+      });
+    }
+  }
+
+  Widget _sectionTitle(String title, String subtitle) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title,
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 15,
+                fontWeight: FontWeight.w700)),
+        const SizedBox(height: 4),
+        Text(subtitle,
+            style: const TextStyle(color: _muted, fontSize: 12)),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: _bg,
+      appBar: AppBar(
+        backgroundColor: _bg,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        title: const Text('Nouveau challenge',
+            style: TextStyle(fontWeight: FontWeight.w700)),
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
+          child: Form(
+            key: _form,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [
+                        const Color(0xFF1B3C42),
+                        _surface,
+                      ],
+                    ),
+                    borderRadius: BorderRadius.circular(22),
+                  ),
+                  child: const Row(
+                    children: [
+                      Icon(Icons.emoji_events_rounded,
+                          color: _mint, size: 35),
+                      SizedBox(width: 14),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('Lance ton defi !',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w800,
+                                    fontSize: 18)),
+                            SizedBox(height: 5),
+                            Text('Fixe un objectif et invite tes amis.',
+                                style: TextStyle(
+                                    color: _muted, fontSize: 12)),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 26),
+                _sectionTitle('Nom du challenge', 'Choisis un titre motivant'),
+                const SizedBox(height: 10),
+                TextFormField(
+                  controller: _title,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: _inputDecoration('Titre',
+                      hint: 'Ex: Study Week Challenge'),
+                  validator: (v) => (v == null || v.trim().isEmpty)
+                      ? 'Champ obligatoire'
+                      : null,
+                ),
+                const SizedBox(height: 22),
+                _sectionTitle('Type de challenge', 'Choisis ton mode de defi'),
+                const SizedBox(height: 10),
+                DropdownButtonFormField<String>(
+                  value: _type,
+                  dropdownColor: _surface2,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: _inputDecoration('Type'),
+                  items: _typeLabels.entries
+                      .map((e) => DropdownMenuItem(
+                          value: e.key,
+                          child: Text(e.value,
+                              style: const TextStyle(color: Colors.white))))
+                      .toList(),
+                  onChanged: (v) {
+                    if (v != null) setState(() => _type = v);
+                  },
+                ),
+                const SizedBox(height: 10),
+                Container(
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: _mint.withOpacity(0.08),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Icon(Icons.lightbulb_outline_rounded,
+                          color: _mint, size: 19),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          _typeHints[_type]!,
+                          style: const TextStyle(
+                              color: _muted, fontSize: 12, height: 1.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 22),
+                _sectionTitle('Objectif', 'Definis le nombre de minutes'),
+                const SizedBox(height: 10),
+                TextFormField(
+                  controller: _goal,
+                  keyboardType: TextInputType.number,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: _inputDecoration(
+                    _type == 'StreakChallenge'
+                        ? 'Minutes minimum par jour'
+                        : 'Objectif (minutes)',
+                  ),
+                  validator: (v) => _intIn(v, 1, 100000),
+                ),
+                const SizedBox(height: 22),
+                _sectionTitle('Duree', 'Combien de jours va durer le challenge ?'),
+                const SizedBox(height: 10),
+                TextFormField(
+                  controller: _days,
+                  keyboardType: TextInputType.number,
+                  style: const TextStyle(color: Colors.white),
+                  decoration: _inputDecoration('Duree (jours)'),
+                  validator: (v) => _intIn(v, 1, 365),
+                ),
+                const SizedBox(height: 22),
+                if (_error != null)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 14),
+                    child: Text(_error!,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.redAccent)),
+                  ),
+                FilledButton(
+                  onPressed: _busy ? null : _submit,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: _mint,
+                    foregroundColor: _bg,
+                    padding: const EdgeInsets.symmetric(vertical: 17),
+                    shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16)),
+                  ),
+                  child: _busy
+                      ? const SizedBox(
+                          height: 21,
+                          width: 21,
+                          child: CircularProgressIndicator(
+                              strokeWidth: 2, color: _bg))
+                      : const Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(Icons.add_rounded),
+                            SizedBox(width: 8),
+                            Text('Creer le challenge',
+                                style: TextStyle(
+                                    fontWeight: FontWeight.w800)),
+                          ],
+                        ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// --------------------------------------------------- DETAIL + CLASSEMENT
+
+class ChallengeDetailScreen extends StatefulWidget {
+  final String id;
+  final String title;
+
+  const ChallengeDetailScreen({
+    super.key,
+    required this.id,
+    required this.title,
+  });
+
+  @override
+  State<ChallengeDetailScreen> createState() =>
+      _ChallengeDetailScreenState();
+}
+
+class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
+  Map<String, dynamic>? _challenge;
+  List<Map<String, dynamic>> _ranking = [];
+  bool _loading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final r = await Api.instance.dio
+          .get('/api/challenges/${widget.id}/ranking');
+
+      if (!mounted) return;
+      setState(() {
+        _challenge = Map<String, dynamic>.from(r.data['challenge']);
+        _ranking = List<Map<String, dynamic>>.from(
+            (r.data['ranking'] as List)
+                .map((e) => Map<String, dynamic>.from(e)));
+        _loading = false;
+        _error = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() {
+        _error = errorMessage(e);
+        _loading = false;
+      });
+    }
+  }
+
+  Color _medal(int rank) {
+    switch (rank) {
+      case 1:
+        return const Color(0xFFFFC857);
+      case 2:
+        return const Color(0xFFB9C5D3);
+      case 3:
+        return const Color(0xFFCD8B62);
+      default:
+        return _surface2;
+    }
+  }
+
+  Widget _header(Map<String, dynamic> c) {
+    final type = c['type'] as String? ?? '';
+    final status = c['status'] as String? ?? '';
+    final code = c['code'] as String? ?? '';
+
+    return Container(
+      padding: const EdgeInsets.all(19),
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF1C4145), _surface],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(23),
+        border: Border.all(color: _mint.withOpacity(0.15)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 47,
+                height: 47,
+                decoration: BoxDecoration(
+                  color: _mint.withOpacity(0.13),
+                  borderRadius: BorderRadius.circular(15),
+                ),
+                child: Icon(_typeIcon(type), color: _mint, size: 24),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  _typeLabels[type] ?? type,
+                  style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15),
+                ),
+              ),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: _statusColor(status).withOpacity(0.13),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  _statusLabels[status] ?? status,
+                  style: TextStyle(
+                      color: _statusColor(status),
+                      fontWeight: FontWeight.w700,
+                      fontSize: 11),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          Text(
+            _goalText(c),
+            style: const TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              const Icon(Icons.calendar_month_rounded,
+                  color: _mint, size: 17),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  'Du ${_fmtDate(c['startDate'])} au ${_fmtDate(c['endDate'])}',
+                  style: const TextStyle(color: _muted, fontSize: 12),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 18),
+          Container(
+            padding: const EdgeInsets.fromLTRB(13, 10, 5, 10),
+            decoration: BoxDecoration(
+              color: _bg.withOpacity(0.65),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.key_rounded, color: _mint, size: 18),
+                const SizedBox(width: 9),
+                const Text('Code : ',
+                    style: TextStyle(color: _muted, fontSize: 13)),
+                Expanded(
+                  child: SelectableText(
+                    code,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 3,
+                      fontSize: 16,
+                    ),
+                  ),
+                ),
+                IconButton(
+                  icon: const Icon(Icons.copy_rounded,
+                      color: _mint, size: 19),
+                  tooltip: 'Copier',
+                  onPressed: () {
+                    Clipboard.setData(ClipboardData(text: code));
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(content: Text('Code copie')),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _row(Map<String, dynamic> r) {
+    final isMe = r['isMe'] == true;
+    final rank = r['rank'] as int;
+    final progress = (r['progress'] as num).toDouble().clamp(0.0, 1.0);
+    final isStreak = _challenge!['type'] == 'StreakChallenge';
+    final finished = r['finishedAt'] != null;
+    final username = r['username'] as String? ?? 'Participant';
+
+    return Container(
+      margin: const EdgeInsets.only(bottom: 11),
+      padding: const EdgeInsets.all(14),
+      decoration: BoxDecoration(
+        color: isMe ? const Color(0xFF1A393B) : _surface,
+        borderRadius: BorderRadius.circular(19),
+        border: Border.all(
+          color: isMe
+              ? _mint.withOpacity(0.45)
+              : Colors.white.withOpacity(0.05),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 39,
+            height: 39,
+            decoration: BoxDecoration(
+              color: _medal(rank).withOpacity(0.18),
+              shape: BoxShape.circle,
+              border: Border.all(color: _medal(rank).withOpacity(0.6)),
+            ),
+            child: Center(
+              child: Text('$rank',
+                  style: TextStyle(
+                      color: _medal(rank),
+                      fontWeight: FontWeight.w900,
+                      fontSize: 15)),
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  isMe ? '$username (moi)' : username,
+                  style: TextStyle(
+                    color: isMe ? _mint : Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                  ),
+                ),
+                const SizedBox(height: 9),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(10),
+                  child: LinearProgressIndicator(
+                    value: progress,
+                    minHeight: 6,
+                    backgroundColor: _surface2,
+                    color: _mint,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                isStreak ? '${r['days']} j' : '${r['minutes']} min',
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 13),
+              ),
+              if (finished)
+                const Padding(
+                  padding: EdgeInsets.only(top: 5),
+                  child: Icon(Icons.emoji_events_rounded,
+                      size: 17, color: Color(0xFFFFC857)),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: _bg,
+      appBar: AppBar(
+        backgroundColor: _bg,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        title: Text(widget.title,
+            style: const TextStyle(fontWeight: FontWeight.w700)),
+      ),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator(color: _mint))
+          : RefreshIndicator(
+              color: _mint,
+              backgroundColor: _surface,
+              onRefresh: _load,
+              child: ListView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.all(18),
+                children: [
+                  if (_error != null)
+                    Container(
+                      padding: const EdgeInsets.all(15),
+                      decoration: _panel(),
+                      child: Text(_error!,
+                          style: const TextStyle(color: Colors.redAccent)),
+                    ),
+                  if (_challenge != null) ...[
+                    _header(_challenge!),
+                    const SizedBox(height: 25),
+                    Row(
+                      children: [
+                        const Icon(Icons.leaderboard_rounded,
+                            color: _mint, size: 21),
+                        const SizedBox(width: 9),
+                        const Expanded(
+                          child: Text(
+                            'Classement',
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontSize: 19,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '${_ranking.length} participant(s)',
+                          style: const TextStyle(
+                              color: _muted, fontSize: 12),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    if (_ranking.isEmpty)
+                      Container(
+                        padding: const EdgeInsets.all(25),
+                        decoration: _panel(),
+                        child: const Column(
+                          children: [
+                            Icon(Icons.groups_rounded,
+                                color: _mint, size: 35),
+                            SizedBox(height: 10),
+                            Text('Pas encore de classement',
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w700)),
+                            SizedBox(height: 5),
+                            Text('Invite tes amis a participer !',
+                                style: TextStyle(
+                                    color: _muted, fontSize: 12)),
+                          ],
+                        ),
+                      ),
+                    for (final r in _ranking) _row(r),
+                  ],
+                ],
+              ),
+            ),
+    );
+  }
+}
+
