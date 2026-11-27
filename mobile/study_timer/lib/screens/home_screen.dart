@@ -1,4 +1,11 @@
-﻿import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import 'package:flutter/material.dart'
+    hide
+        Text,
+        TextField,
+        TextFormField,
+        DropdownButtonFormField,
+        Tab,
+        NavigationDestination;
 import '../i18n.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
@@ -428,24 +435,18 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget _dashboard(Map<String, dynamic> user) {
     final firstName = user['firstName']?.toString() ?? 'Student';
-    final xp = user['xp'] is num
-        ? (user['xp'] as num).toInt()
-        : 0;
-    final level = user['level'] is num
-        ? (user['level'] as num).toInt()
-        : 1;
+    final xp = user['xp'] is num ? (user['xp'] as num).toInt() : 0;
+    final level = user['level'] is num ? (user['level'] as num).toInt() : 1;
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 30),
       children: [
         _welcomeCard(firstName),
         const SizedBox(height: 27),
-
         _sectionTitle(
           'Your progress',
           'Keep growing, one session at a time.',
         ),
-
         Row(
           children: [
             _statCard(
@@ -463,16 +464,13 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ],
         ),
-
         const SizedBox(height: 14),
         _levelCard(level, xp),
-
         const SizedBox(height: 29),
         _sectionTitle(
           'Quick access',
           'Everything you need in one place.',
         ),
-
         _featureCard(
           Icons.leaderboard_rounded,
           'Leaderboard',
@@ -517,7 +515,6 @@ class _HomeScreenState extends State<HomeScreen> {
           const Color(0xFFFFC857),
           const ProfileScreen(),
         ),
-
         const SizedBox(height: 20),
         Container(
           padding: const EdgeInsets.all(18),

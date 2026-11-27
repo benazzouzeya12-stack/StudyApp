@@ -1,5 +1,12 @@
-﻿import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import 'package:fl_chart/fl_chart.dart';
+import 'package:flutter/material.dart'
+    hide
+        Text,
+        TextField,
+        TextFormField,
+        DropdownButtonFormField,
+        Tab,
+        NavigationDestination;
 import '../i18n.dart';
 import '../api.dart';
 
@@ -293,9 +300,7 @@ class _StatsScreenState extends State<StatsScreen> {
       );
     }
 
-    final mins = days
-        .map((d) => _int(d['seconds']) / 60.0)
-        .toList();
+    final mins = days.map((d) => _int(d['seconds']) / 60.0).toList();
 
     final maxV = mins.fold<double>(
       0,
@@ -361,9 +366,8 @@ class _StatsScreenState extends State<StatsScreen> {
                     days[i]['date'],
                   ).weekday;
 
-                  final label = wd - 1 < labels.length
-                      ? labels[wd - 1].trim()
-                      : '';
+                  final label =
+                      wd - 1 < labels.length ? labels[wd - 1].trim() : '';
 
                   return Padding(
                     padding: const EdgeInsets.only(top: 9),
@@ -436,7 +440,8 @@ class _StatsScreenState extends State<StatsScreen> {
                   PieChartSectionData(
                     value: _int(subjects[i]['seconds']).toDouble(),
                     color: _colors[i % _colors.length],
-                    title: '${(_int(subjects[i]['seconds']) * 100 / total).round()}%',
+                    title:
+                        '${(_int(subjects[i]['seconds']) * 100 / total).round()}%',
                     radius: 54,
                     titleStyle: const TextStyle(
                       color: Colors.white,
@@ -503,9 +508,7 @@ class _StatsScreenState extends State<StatsScreen> {
                 borderRadius: BorderRadius.circular(13),
               ),
               child: Icon(
-                valid
-                    ? Icons.check_circle_rounded
-                    : Icons.cancel_outlined,
+                valid ? Icons.check_circle_rounded : Icons.cancel_outlined,
                 color: valid ? _mint : _coral,
                 size: 20,
               ),
@@ -635,9 +638,7 @@ class _StatsScreenState extends State<StatsScreen> {
             padding: const EdgeInsets.fromLTRB(20, 22, 20, 35),
             children: [
               _header(),
-
               const SizedBox(height: 27),
-
               const Text(
                 'OVERVIEW',
                 style: TextStyle(
@@ -647,9 +648,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   fontWeight: FontWeight.w800,
                 ),
               ),
-
               const SizedBox(height: 13),
-
               Row(
                 children: [
                   _statCard(
@@ -669,9 +668,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   ),
                 ],
               ),
-
               const SizedBox(height: 12),
-
               Row(
                 children: [
                   _statCard(
@@ -691,9 +688,7 @@ class _StatsScreenState extends State<StatsScreen> {
                   ),
                 ],
               ),
-
               const SizedBox(height: 12),
-
               Row(
                 children: [
                   _statCard(
@@ -713,15 +708,12 @@ class _StatsScreenState extends State<StatsScreen> {
                   ),
                 ],
               ),
-
               const SizedBox(height: 30),
-
               _sectionTitle(
                 'Weekly Activity',
                 'Your study time over the last 7 days',
                 Icons.bar_chart_rounded,
               ),
-
               _panel(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -747,15 +739,12 @@ class _StatsScreenState extends State<StatsScreen> {
                   ],
                 ),
               ),
-
               const SizedBox(height: 28),
-
               _sectionTitle(
                 'Study Distribution',
                 'Time spent on each subject',
                 Icons.pie_chart_rounded,
               ),
-
               _panel(
                 child: subjects.isEmpty
                     ? const Padding(
@@ -769,15 +758,12 @@ class _StatsScreenState extends State<StatsScreen> {
                       )
                     : _pieChart(subjects),
               ),
-
               const SizedBox(height: 28),
-
               _sectionTitle(
                 'Recent Sessions',
                 'Your latest study activities',
                 Icons.history_rounded,
               ),
-
               _panel(
                 child: _history.isEmpty
                     ? const Center(
@@ -796,9 +782,7 @@ class _StatsScreenState extends State<StatsScreen> {
                         ],
                       ),
               ),
-
               const SizedBox(height: 25),
-
               Center(
                 child: Text(
                   'KEEP GOING. EVERY MINUTE COUNTS.',

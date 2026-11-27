@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 
@@ -8,17 +8,25 @@ class AmbientSound {
   final String description;
   final String file;
   final IconData icon;
-  const AmbientSound(this.id, this.name, this.description, this.file, this.icon);
+  const AmbientSound(
+      this.id, this.name, this.description, this.file, this.icon);
 }
 
 const kSounds = <AmbientSound>[
-  AmbientSound('rain', 'Pluie', 'Pluie douce avec gouttes', 'sounds/pluie.wav', Icons.water_drop),
-  AmbientSound('forest', 'Foret', 'Vent dans les arbres et oiseaux', 'sounds/foret.wav', Icons.park),
-  AmbientSound('fire', 'Cheminee', 'Feu qui crepite', 'sounds/cheminee.wav', Icons.local_fire_department),
-  AmbientSound('white', 'Bruit blanc', 'Masque les bruits autour', 'sounds/bruit_blanc.wav', Icons.graphic_eq),
-  AmbientSound('pink', 'Bruit rose', 'Plus doux et equilibre', 'sounds/bruit_rose.wav', Icons.waves),
-  AmbientSound('brown', 'Bruit brun', 'Grave et profond', 'sounds/bruit_brun.wav', Icons.equalizer),
-  AmbientSound('lofi', 'Lo-fi', 'Accords doux en boucle', 'sounds/lofi.wav', Icons.music_note),
+  AmbientSound('rain', 'Pluie', 'Pluie douce avec gouttes', 'sounds/pluie.wav',
+      Icons.water_drop),
+  AmbientSound('forest', 'Foret', 'Vent dans les arbres et oiseaux',
+      'sounds/foret.wav', Icons.park),
+  AmbientSound('fire', 'Cheminee', 'Feu qui crepite', 'sounds/cheminee.wav',
+      Icons.local_fire_department),
+  AmbientSound('white', 'Bruit blanc', 'Masque les bruits autour',
+      'sounds/bruit_blanc.wav', Icons.graphic_eq),
+  AmbientSound('pink', 'Bruit rose', 'Plus doux et equilibre',
+      'sounds/bruit_rose.wav', Icons.waves),
+  AmbientSound('brown', 'Bruit brun', 'Grave et profond',
+      'sounds/bruit_brun.wav', Icons.equalizer),
+  AmbientSound('lofi', 'Lo-fi', 'Accords doux en boucle', 'sounds/lofi.wav',
+      Icons.music_note),
 ];
 
 class AmbientProvider extends ChangeNotifier {

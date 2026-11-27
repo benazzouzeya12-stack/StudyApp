@@ -1,4 +1,4 @@
-﻿import 'package:flutter/foundation.dart';
+import 'package:flutter/foundation.dart';
 import '../api.dart';
 
 class AuthProvider extends ChangeNotifier {
@@ -70,4 +70,3 @@ class AuthProvider extends ChangeNotifier {
     notifyListeners();
   }
 }
-

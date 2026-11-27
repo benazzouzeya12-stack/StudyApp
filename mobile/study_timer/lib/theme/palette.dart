@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 
 /// Palette Study Timer (fond sombre, accent turquoise et corail).
 class Pal {

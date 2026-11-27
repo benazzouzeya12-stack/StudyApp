@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
@@ -51,8 +51,8 @@ class TimerProvider extends ChangeNotifier {
     final raw = prefs.getString('pending_events');
     _queue = raw == null
         ? []
-        : List<Map<String, dynamic>>.from((jsonDecode(raw) as List)
-            .map((e) => Map<String, dynamic>.from(e)));
+        : List<Map<String, dynamic>>.from(
+            (jsonDecode(raw) as List).map((e) => Map<String, dynamic>.from(e)));
     _queueLoaded = true;
     // reconstruit la seance en cours a partir des evenements non synchronises
     if (_queue.isNotEmpty) {
@@ -75,8 +75,8 @@ class TimerProvider extends ChangeNotifier {
     final prefs = await SharedPreferences.getInstance();
     final raw = prefs.getString('subjects_cache');
     if (raw != null) {
-      subjects = List<Map<String, dynamic>>.from((jsonDecode(raw) as List)
-          .map((e) => Map<String, dynamic>.from(e)));
+      subjects = List<Map<String, dynamic>>.from(
+          (jsonDecode(raw) as List).map((e) => Map<String, dynamic>.from(e)));
     }
   }
 
@@ -121,9 +121,8 @@ class TimerProvider extends ChangeNotifier {
       };
     }
     if (type == 'stop') {
-      final end = s['status'] == 'Paused'
-          ? DateTime.parse(s['pausedAt']).toUtc()
-          : at;
+      final end =
+          s['status'] == 'Paused' ? DateTime.parse(s['pausedAt']).toUtc() : at;
       final sec = end.difference(started).inSeconds - paused;
       final valid = sec >= 60 && sec <= 12 * 3600;
       if (setResult) {
@@ -140,8 +139,8 @@ class TimerProvider extends ChangeNotifier {
 
   void _updateTicker() {
     if (session != null) {
-      _ticker ??= Timer.periodic(
-          const Duration(seconds: 1), (_) => notifyListeners());
+      _ticker ??=
+          Timer.periodic(const Duration(seconds: 1), (_) => notifyListeners());
     } else {
       _ticker?.cancel();
       _ticker = null;
@@ -254,7 +253,8 @@ class TimerProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> start(String mode, String? subjectId, int? targetMinutes, [String? taskId]) async {
+  Future<void> start(String mode, String? subjectId, int? targetMinutes,
+      [String? taskId]) async {
     if (session != null) {
       error = 'Une seance est deja en cours.';
       notifyListeners();
@@ -328,13 +328,17 @@ class TimerProvider extends ChangeNotifier {
         final workEnd = c * 1800 + 1500;
         final pauseEnd = (c + 1) * 1800;
         if (workEnd > elapsed && count < 16) {
-          await n.schedule(id++, tr('Pause !'),
+          await n.schedule(
+              id++,
+              tr('Pause !'),
               tr('25 minutes de travail terminees. Repose-toi 5 minutes.'),
               Duration(seconds: workEnd - elapsed));
           count++;
         }
         if (pauseEnd > elapsed && count < 16) {
-          await n.schedule(id++, tr('Au travail !'),
+          await n.schedule(
+              id++,
+              tr('Au travail !'),
               tr('Pause terminee, on reprend.'),
               Duration(seconds: pauseEnd - elapsed));
           count++;
@@ -374,5 +378,3 @@ class TimerProvider extends ChangeNotifier {
     super.dispose();
   }
 }
-
-

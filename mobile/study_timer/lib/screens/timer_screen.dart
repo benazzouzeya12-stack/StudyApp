@@ -1,4 +1,11 @@
-﻿import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import 'package:flutter/material.dart'
+    hide
+        Text,
+        TextField,
+        TextFormField,
+        DropdownButtonFormField,
+        Tab,
+        NavigationDestination;
 import '../i18n.dart';
 import 'package:provider/provider.dart';
 import '../api.dart';
@@ -44,7 +51,8 @@ class _TimerScreenState extends State<TimerScreen> {
     return h > 0 ? '$h:${_two(m)}:${_two(sec)}' : '${_two(m)}:${_two(sec)}';
   }
 
-  Widget _panel({required Widget child, EdgeInsets padding = const EdgeInsets.all(20)}) {
+  Widget _panel(
+      {required Widget child, EdgeInsets padding = const EdgeInsets.all(20)}) {
     return Container(
       padding: padding,
       decoration: BoxDecoration(
@@ -142,9 +150,8 @@ class _TimerScreenState extends State<TimerScreen> {
       final list = r.data as List;
       if (list.isEmpty || !mounted) return;
 
-      final text = list
-          .map((b) => '${b['name']} (+${b['xpReward']} XP)')
-          .join(', ');
+      final text =
+          list.map((b) => '${b['name']} (+${b['xpReward']} XP)').join(', ');
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -345,7 +352,8 @@ class _TimerScreenState extends State<TimerScreen> {
                         fontWeight: FontWeight.w700,
                       ),
                       side: BorderSide(
-                        color: selected ? _mint : Colors.white.withOpacity(0.08),
+                        color:
+                            selected ? _mint : Colors.white.withOpacity(0.08),
                       ),
                       onSelected: (_) => setState(() => _target = m),
                     );
@@ -745,9 +753,7 @@ class _TimerScreenState extends State<TimerScreen> {
                       borderRadius: BorderRadius.circular(17),
                     ),
                   ),
-                  onPressed: t.busy
-                      ? null
-                      : (t.isPaused ? t.resume : t.pause),
+                  onPressed: t.busy ? null : (t.isPaused ? t.resume : t.pause),
                   icon: Icon(
                     t.isPaused ? Icons.play_arrow_rounded : Icons.pause_rounded,
                   ),

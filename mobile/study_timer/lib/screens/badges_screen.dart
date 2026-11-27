@@ -1,4 +1,11 @@
-﻿import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import 'package:flutter/material.dart'
+    hide
+        Text,
+        TextField,
+        TextFormField,
+        DropdownButtonFormField,
+        Tab,
+        NavigationDestination;
 import '../i18n.dart';
 import 'package:provider/provider.dart';
 import '../api.dart';
@@ -83,9 +90,8 @@ class _BadgesScreenState extends State<BadgesScreen> {
       });
 
       if (fresh.isNotEmpty) {
-        final text = fresh
-            .map((b) => '${b['name']} (+${b['xpReward']} XP)')
-            .join(', ');
+        final text =
+            fresh.map((b) => '${b['name']} (+${b['xpReward']} XP)').join(', ');
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -269,9 +275,8 @@ class _BadgesScreenState extends State<BadgesScreen> {
         color: panel,
         borderRadius: BorderRadius.circular(20),
         border: Border.all(
-          color: earned
-              ? mint.withOpacity(0.30)
-              : Colors.white.withOpacity(0.06),
+          color:
+              earned ? mint.withOpacity(0.30) : Colors.white.withOpacity(0.06),
         ),
       ),
       child: Row(
@@ -534,11 +539,8 @@ class _BadgesScreenState extends State<BadgesScreen> {
               ],
             ),
             const SizedBox(height: 22),
-
             _levelCard(user),
-
             const SizedBox(height: 20),
-
             Row(
               children: [
                 Expanded(
@@ -569,18 +571,15 @@ class _BadgesScreenState extends State<BadgesScreen> {
                 ),
               ],
             ),
-
             if (_error != null) ...[
               const SizedBox(height: 18),
               _errorCard(),
             ],
-
             _sectionHeader(
               'Collection de badges',
               'Continue à étudier pour débloquer les récompenses.',
               Icons.workspace_premium_rounded,
             ),
-
             if (_items.isEmpty && _error == null)
               Container(
                 padding: const EdgeInsets.all(25),
@@ -614,11 +613,8 @@ class _BadgesScreenState extends State<BadgesScreen> {
                   ],
                 ),
               ),
-
             for (final b in _items) _badge(b),
-
             const SizedBox(height: 12),
-
             Center(
               child: TextButton.icon(
                 onPressed: _load,

@@ -1,4 +1,4 @@
-﻿import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/timezone.dart' as tz;
 
 class NotificationService {
@@ -40,8 +40,7 @@ class NotificationService {
   Future<void> schedule(
       int id, String title, String body, Duration delay) async {
     if (!_ready) return;
-    final when =
-        tz.TZDateTime.from(DateTime.now().add(delay), tz.UTC);
+    final when = tz.TZDateTime.from(DateTime.now().add(delay), tz.UTC);
     try {
       await _plugin.zonedSchedule(
         id,

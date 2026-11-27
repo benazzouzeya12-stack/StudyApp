@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 
@@ -52,9 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
         'username': _username.text.trim(),
         'email': _email.text.trim(),
         'password': _password.text,
-        'country': _country.text.trim().isEmpty
-            ? null
-            : _country.text.trim(),
+        'country': _country.text.trim().isEmpty ? null : _country.text.trim(),
       });
     } else {
       await auth.login(
@@ -452,7 +450,6 @@ class _LoginScreenState extends State<LoginScreen> {
                       const SizedBox(height: 30),
                       _hero(),
                       const SizedBox(height: 28),
-
                       Container(
                         padding: const EdgeInsets.all(22),
                         decoration: BoxDecoration(
@@ -495,7 +492,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                               ),
                               const SizedBox(height: 25),
-
                               if (_isRegister) ...[
                                 _field(
                                   controller: _first,
@@ -538,33 +534,28 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                                 const SizedBox(height: 16),
                               ],
-
                               _field(
                                 controller: _email,
                                 label: 'Email address',
                                 hint: 'example@email.com',
                                 icon: Icons.mail_outline_rounded,
                                 keyboard: TextInputType.emailAddress,
-                                validator: (v) =>
-                                    v == null || !v.contains('@')
-                                        ? 'Enter a valid email'
-                                        : null,
+                                validator: (v) => v == null || !v.contains('@')
+                                    ? 'Enter a valid email'
+                                    : null,
                               ),
                               const SizedBox(height: 16),
-
                               _field(
                                 controller: _password,
                                 label: 'Password',
                                 hint: 'Enter your password',
                                 icon: Icons.lock_outline_rounded,
                                 password: true,
-                                validator: (v) =>
-                                    v == null || v.length < 6
-                                        ? 'Minimum 6 characters'
-                                        : null,
+                                validator: (v) => v == null || v.length < 6
+                                    ? 'Minimum 6 characters'
+                                    : null,
                               ),
                               const SizedBox(height: 20),
-
                               if (auth.error != null) ...[
                                 Container(
                                   padding: const EdgeInsets.all(13),
@@ -586,10 +577,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ),
                                 const SizedBox(height: 16),
                               ],
-
                               _mainButton(auth.loading),
                               const SizedBox(height: 20),
-
                               Row(
                                 children: [
                                   Expanded(
@@ -619,7 +608,6 @@ class _LoginScreenState extends State<LoginScreen> {
                                 ],
                               ),
                               const SizedBox(height: 16),
-
                               Wrap(
                                 alignment: WrapAlignment.center,
                                 crossAxisAlignment: WrapCrossAlignment.center,
@@ -656,11 +644,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                         ),
                       ),
-
                       const SizedBox(height: 27),
                       _benefits(),
                       const SizedBox(height: 28),
-
                       const Center(
                         child: Text(
                           'MADE FOR YOUR BEST SELF  ✦',

@@ -1,4 +1,11 @@
-﻿import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import 'package:flutter/material.dart'
+    hide
+        Text,
+        TextField,
+        TextFormField,
+        DropdownButtonFormField,
+        Tab,
+        NavigationDestination;
 import 'package:flutter/services.dart';
 import '../i18n.dart';
 import '../api.dart';
@@ -135,15 +142,18 @@ Widget _sectionTitle(String title, String subtitle, IconData icon) {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(title, style: const TextStyle(
-                color: Colors.white,
-                fontSize: 17,
-                fontWeight: FontWeight.w800,
-              )),
+              Text(title,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                  )),
               const SizedBox(height: 3),
-              Text(subtitle, style: const TextStyle(
-                color: _muted, fontSize: 11,
-              )),
+              Text(subtitle,
+                  style: const TextStyle(
+                    color: _muted,
+                    fontSize: 11,
+                  )),
             ],
           ),
         ),
@@ -306,7 +316,8 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
               ),
               const Spacer(),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
                 decoration: BoxDecoration(
                   color: _mint.withOpacity(0.12),
                   borderRadius: BorderRadius.circular(20),
@@ -346,9 +357,11 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
             children: [
               _heroStat(Icons.bolt_rounded, '$active', 'Actifs', _mint),
               const SizedBox(width: 25),
-              _heroStat(Icons.flag_rounded, '${_items.length}', 'Challenges', Colors.white),
+              _heroStat(Icons.flag_rounded, '${_items.length}', 'Challenges',
+                  Colors.white),
               const SizedBox(width: 25),
-              _heroStat(Icons.people_alt_rounded, '$participants', 'Participants', _gold),
+              _heroStat(Icons.people_alt_rounded, '$participants',
+                  'Participants', _gold),
             ],
           ),
         ],
@@ -365,11 +378,12 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
             children: [
               Icon(icon, color: color, size: 15),
               const SizedBox(width: 5),
-              Text(value, style: const TextStyle(
-                color: Colors.white,
-                fontSize: 19,
-                fontWeight: FontWeight.w900,
-              )),
+              Text(value,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 19,
+                    fontWeight: FontWeight.w900,
+                  )),
             ],
           ),
           const SizedBox(height: 3),
@@ -511,7 +525,8 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(title,
+                          Text(
+                            title,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
@@ -529,7 +544,8 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 6),
                       decoration: BoxDecoration(
                         color: color.withOpacity(0.12),
                         borderRadius: BorderRadius.circular(20),
@@ -547,14 +563,16 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
                 ),
                 const SizedBox(height: 15),
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
                   decoration: BoxDecoration(
                     color: _bg.withOpacity(0.65),
                     borderRadius: BorderRadius.circular(13),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.people_alt_rounded, color: _mint, size: 17),
+                      const Icon(Icons.people_alt_rounded,
+                          color: _mint, size: 17),
                       const SizedBox(width: 7),
                       Text(
                         '$count participant(s)',
@@ -563,10 +581,14 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
                       const Spacer(),
                       const Text(
                         'Voir details',
-                        style: TextStyle(color: _mint, fontSize: 11, fontWeight: FontWeight.w700),
+                        style: TextStyle(
+                            color: _mint,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w700),
                       ),
                       const SizedBox(width: 6),
-                      const Icon(Icons.arrow_forward_rounded, color: _mint, size: 16),
+                      const Icon(Icons.arrow_forward_rounded,
+                          color: _mint, size: 16),
                     ],
                   ),
                 ),
@@ -588,7 +610,10 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
           SizedBox(height: 15),
           Text('Aucun challenge pour le moment',
               textAlign: TextAlign.center,
-              style: TextStyle(color: Colors.white, fontSize: 16, fontWeight: FontWeight.w800)),
+              style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w800)),
           SizedBox(height: 7),
           Text('Cree-en un ou rejoins-en un avec un code.',
               textAlign: TextAlign.center,
@@ -620,10 +645,13 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
                       padding: const EdgeInsets.fromLTRB(18, 18, 18, 30),
                       children: [
                         const Text('Challenges',
-                          style: TextStyle(color: Colors.white, fontSize: 26, fontWeight: FontWeight.w900)),
+                            style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 26,
+                                fontWeight: FontWeight.w900)),
                         const SizedBox(height: 5),
                         const Text('Defie-toi et progresse avec les autres.',
-                          style: TextStyle(color: _muted, fontSize: 12)),
+                            style: TextStyle(color: _muted, fontSize: 12)),
                         const SizedBox(height: 20),
                         _hero(),
                         const SizedBox(height: 17),
@@ -658,11 +686,13 @@ class _ChallengesScreenState extends State<ChallengesScreen> {
                             decoration: _panel(),
                             child: Column(
                               children: [
-                                Text(_error!, style: const TextStyle(color: _coral)),
+                                Text(_error!,
+                                    style: const TextStyle(color: _coral)),
                                 TextButton.icon(
                                   onPressed: _load,
                                   icon: const Icon(Icons.refresh, color: _mint),
-                                  label: const Text('Reessayer', style: TextStyle(color: _mint)),
+                                  label: const Text('Reessayer',
+                                      style: TextStyle(color: _mint)),
                                 ),
                               ],
                             ),
@@ -755,7 +785,9 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
           color: selected ? const Color(0xFF193B3D) : _surface,
           borderRadius: BorderRadius.circular(17),
           border: Border.all(
-            color: selected ? _mint.withOpacity(0.65) : Colors.white.withOpacity(0.06),
+            color: selected
+                ? _mint.withOpacity(0.65)
+                : Colors.white.withOpacity(0.06),
             width: selected ? 1.4 : 1,
           ),
         ),
@@ -768,19 +800,22 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
                 color: selected ? _mint.withOpacity(0.15) : _surface2,
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: Icon(_typeIcon(key), color: selected ? _mint : _muted, size: 20),
+              child: Icon(_typeIcon(key),
+                  color: selected ? _mint : _muted, size: 20),
             ),
             const SizedBox(width: 11),
             Expanded(
               child: Text(_typeLabels[key]!,
-                style: TextStyle(
-                  color: selected ? Colors.white : _muted,
-                  fontSize: 12,
-                  fontWeight: FontWeight.w700,
-                )),
+                  style: TextStyle(
+                    color: selected ? Colors.white : _muted,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  )),
             ),
             Icon(
-              selected ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded,
+              selected
+                  ? Icons.radio_button_checked_rounded
+                  : Icons.radio_button_off_rounded,
               color: selected ? _mint : _muted,
               size: 19,
             ),
@@ -799,7 +834,7 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
         foregroundColor: Colors.white,
         elevation: 0,
         title: const Text('Nouveau challenge',
-          style: TextStyle(fontWeight: FontWeight.w800)),
+            style: TextStyle(fontWeight: FontWeight.w800)),
       ),
       body: SafeArea(
         child: Form(
@@ -824,10 +859,13 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('Lance ton defi !',
-                            style: TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 18)),
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 18)),
                           SizedBox(height: 5),
                           Text('Fixe un objectif et invite tes amis.',
-                            style: TextStyle(color: _muted, fontSize: 11)),
+                              style: TextStyle(color: _muted, fontSize: 11)),
                         ],
                       ),
                     ),
@@ -835,19 +873,24 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
                 ),
               ),
               const SizedBox(height: 27),
-              _sectionTitle('Nom du challenge', 'Choisis un titre motivant', Icons.edit_rounded),
+              _sectionTitle('Nom du challenge', 'Choisis un titre motivant',
+                  Icons.edit_rounded),
               TextFormField(
                 controller: _title,
                 style: const TextStyle(color: Colors.white),
-                decoration: _inputDecoration('Titre', hint: 'Ex: Study Week Challenge'),
-                validator: (v) => (v == null || v.trim().isEmpty) ? 'Champ obligatoire' : null,
+                decoration:
+                    _inputDecoration('Titre', hint: 'Ex: Study Week Challenge'),
+                validator: (v) => (v == null || v.trim().isEmpty)
+                    ? 'Champ obligatoire'
+                    : null,
               ),
               const SizedBox(height: 25),
-              _sectionTitle('Type de challenge', 'Choisis ton mode de defi', Icons.category_rounded),
+              _sectionTitle('Type de challenge', 'Choisis ton mode de defi',
+                  Icons.category_rounded),
               ..._typeLabels.keys.map((key) => Padding(
-                padding: const EdgeInsets.only(bottom: 9),
-                child: _typeOption(key),
-              )),
+                    padding: const EdgeInsets.only(bottom: 9),
+                    child: _typeOption(key),
+                  )),
               Container(
                 padding: const EdgeInsets.all(14),
                 decoration: BoxDecoration(
@@ -858,28 +901,34 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Icon(Icons.lightbulb_outline_rounded, color: _mint, size: 19),
+                    const Icon(Icons.lightbulb_outline_rounded,
+                        color: _mint, size: 19),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(_typeHints[_type]!,
-                        style: const TextStyle(color: _muted, fontSize: 12, height: 1.5)),
+                          style: const TextStyle(
+                              color: _muted, fontSize: 12, height: 1.5)),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 25),
-              _sectionTitle('Objectif', 'Definis le nombre de minutes', Icons.flag_rounded),
+              _sectionTitle('Objectif', 'Definis le nombre de minutes',
+                  Icons.flag_rounded),
               TextFormField(
                 controller: _goal,
                 keyboardType: TextInputType.number,
                 style: const TextStyle(color: Colors.white),
                 decoration: _inputDecoration(
-                  _type == 'StreakChallenge' ? 'Minutes minimum par jour' : 'Objectif (minutes)',
+                  _type == 'StreakChallenge'
+                      ? 'Minutes minimum par jour'
+                      : 'Objectif (minutes)',
                 ),
                 validator: (v) => _intIn(v, 1, 100000),
               ),
               const SizedBox(height: 25),
-              _sectionTitle('Duree', 'Combien de jours va durer le challenge ?', Icons.calendar_month_rounded),
+              _sectionTitle('Duree', 'Combien de jours va durer le challenge ?',
+                  Icons.calendar_month_rounded),
               TextFormField(
                 controller: _days,
                 keyboardType: TextInputType.number,
@@ -892,8 +941,8 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 14),
                   child: Text(_error!,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: _coral)),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(color: _coral)),
                 ),
               FilledButton(
                 onPressed: _busy ? null : _submit,
@@ -901,12 +950,15 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
                   backgroundColor: _mint,
                   foregroundColor: _bg,
                   padding: const EdgeInsets.symmetric(vertical: 17),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16)),
                 ),
                 child: _busy
                     ? const SizedBox(
-                        height: 21, width: 21,
-                        child: CircularProgressIndicator(strokeWidth: 2, color: _bg),
+                        height: 21,
+                        width: 21,
+                        child: CircularProgressIndicator(
+                            strokeWidth: 2, color: _bg),
                       )
                     : const Row(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -914,7 +966,7 @@ class _CreateChallengeScreenState extends State<CreateChallengeScreen> {
                           Icon(Icons.add_rounded),
                           SizedBox(width: 8),
                           Text('Creer le challenge',
-                            style: TextStyle(fontWeight: FontWeight.w900)),
+                              style: TextStyle(fontWeight: FontWeight.w900)),
                         ],
                       ),
               ),
@@ -958,7 +1010,8 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
 
   Future<void> _load() async {
     try {
-      final r = await Api.instance.dio.get('/api/challenges/${widget.id}/ranking');
+      final r =
+          await Api.instance.dio.get('/api/challenges/${widget.id}/ranking');
       if (!mounted) return;
       setState(() {
         _challenge = Map<String, dynamic>.from(r.data['challenge']);
@@ -979,10 +1032,14 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
 
   Color _medal(int rank) {
     switch (rank) {
-      case 1: return _gold;
-      case 2: return const Color(0xFFB9C5D3);
-      case 3: return const Color(0xFFCD8B62);
-      default: return _surface2;
+      case 1:
+        return _gold;
+      case 2:
+        return const Color(0xFFB9C5D3);
+      case 3:
+        return const Color(0xFFCD8B62);
+      default:
+        return _surface2;
     }
   }
 
@@ -1008,7 +1065,8 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
           Row(
             children: [
               Container(
-                width: 48, height: 48,
+                width: 48,
+                height: 48,
                 decoration: BoxDecoration(
                   color: _mint.withOpacity(0.14),
                   borderRadius: BorderRadius.circular(15),
@@ -1018,22 +1076,32 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(_typeLabels[type] ?? type,
-                  style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 14)),
+                    style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14)),
               ),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                 decoration: BoxDecoration(
                   color: _statusColor(status).withOpacity(0.13),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(_statusLabels[status] ?? status,
-                  style: TextStyle(color: _statusColor(status), fontWeight: FontWeight.w800, fontSize: 10)),
+                    style: TextStyle(
+                        color: _statusColor(status),
+                        fontWeight: FontWeight.w800,
+                        fontSize: 10)),
               ),
             ],
           ),
           const SizedBox(height: 21),
           Text(_goalText(c),
-            style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
+              style: const TextStyle(
+                  color: Colors.white,
+                  fontSize: 18,
+                  fontWeight: FontWeight.w900)),
           const SizedBox(height: 12),
           Row(
             children: [
@@ -1058,15 +1126,16 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
               children: [
                 const Icon(Icons.key_rounded, color: _mint, size: 18),
                 const SizedBox(width: 9),
-                const Text('Code : ', style: TextStyle(color: _muted, fontSize: 12)),
+                const Text('Code : ',
+                    style: TextStyle(color: _muted, fontSize: 12)),
                 Expanded(
                   child: SelectableText(code,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w900,
-                      letterSpacing: 3,
-                      fontSize: 16,
-                    )),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 3,
+                        fontSize: 16,
+                      )),
                 ),
                 IconButton(
                   icon: const Icon(Icons.copy_rounded, color: _mint, size: 19),
@@ -1101,7 +1170,11 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
       child: Column(
         children: [
           const Text('TOP PERFORMERS',
-            style: TextStyle(color: _muted, fontSize: 10, fontWeight: FontWeight.w900, letterSpacing: 2)),
+              style: TextStyle(
+                  color: _muted,
+                  fontSize: 10,
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 2)),
           const SizedBox(height: 20),
           Row(
             crossAxisAlignment: CrossAxisAlignment.end,
@@ -1114,27 +1187,36 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
                 child: Column(
                   children: [
                     Icon(
-                      rank == 1 ? Icons.workspace_premium_rounded : Icons.person_rounded,
+                      rank == 1
+                          ? Icons.workspace_premium_rounded
+                          : Icons.person_rounded,
                       color: color,
                       size: rank == 1 ? 32 : 26,
                     ),
                     const SizedBox(height: 7),
                     Text(username,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: rank == 1 ? _gold : Colors.white, fontSize: 10, fontWeight: FontWeight.w800)),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                            color: rank == 1 ? _gold : Colors.white,
+                            fontSize: 10,
+                            fontWeight: FontWeight.w800)),
                     const SizedBox(height: 8),
                     Container(
                       height: height,
                       margin: const EdgeInsets.symmetric(horizontal: 5),
                       decoration: BoxDecoration(
                         color: color.withOpacity(0.16),
-                        borderRadius: const BorderRadius.vertical(top: Radius.circular(13)),
+                        borderRadius: const BorderRadius.vertical(
+                            top: Radius.circular(13)),
                         border: Border.all(color: color.withOpacity(0.35)),
                       ),
                       child: Center(
                         child: Text('$rank',
-                          style: TextStyle(color: color, fontSize: 25, fontWeight: FontWeight.w900)),
+                            style: TextStyle(
+                                color: color,
+                                fontSize: 25,
+                                fontWeight: FontWeight.w900)),
                       ),
                     ),
                   ],
@@ -1168,7 +1250,8 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
       child: Row(
         children: [
           Container(
-            width: 39, height: 39,
+            width: 39,
+            height: 39,
             decoration: BoxDecoration(
               color: _medal(rank).withOpacity(0.15),
               shape: BoxShape.circle,
@@ -1176,7 +1259,10 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
             ),
             child: Center(
               child: Text('$rank',
-                style: TextStyle(color: _medal(rank), fontWeight: FontWeight.w900, fontSize: 15)),
+                  style: TextStyle(
+                      color: _medal(rank),
+                      fontWeight: FontWeight.w900,
+                      fontSize: 15)),
             ),
           ),
           const SizedBox(width: 12),
@@ -1185,11 +1271,11 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(isMe ? '$username (moi)' : username,
-                  style: TextStyle(
-                    color: isMe ? _mint : Colors.white,
-                    fontWeight: FontWeight.w800,
-                    fontSize: 12,
-                  )),
+                    style: TextStyle(
+                      color: isMe ? _mint : Colors.white,
+                      fontWeight: FontWeight.w800,
+                      fontSize: 12,
+                    )),
                 const SizedBox(height: 9),
                 ClipRRect(
                   borderRadius: BorderRadius.circular(10),
@@ -1209,12 +1295,16 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
             children: [
               Text(
                 isStreak ? '${r['days']} j' : '${r['minutes']} min',
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w900, fontSize: 12),
+                style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w900,
+                    fontSize: 12),
               ),
               if (finished)
                 const Padding(
                   padding: EdgeInsets.only(top: 5),
-                  child: Icon(Icons.emoji_events_rounded, size: 17, color: _gold),
+                  child:
+                      Icon(Icons.emoji_events_rounded, size: 17, color: _gold),
                 ),
             ],
           ),
@@ -1232,7 +1322,7 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
         foregroundColor: Colors.white,
         elevation: 0,
         title: Text(widget.title,
-          style: const TextStyle(fontWeight: FontWeight.w800)),
+            style: const TextStyle(fontWeight: FontWeight.w800)),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator(color: _mint))
@@ -1248,24 +1338,31 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
                     Container(
                       padding: const EdgeInsets.all(15),
                       decoration: _panel(),
-                      child: Text(_error!, style: const TextStyle(color: _coral)),
+                      child:
+                          Text(_error!, style: const TextStyle(color: _coral)),
                     ),
                   if (_challenge != null) ...[
                     _header(_challenge!),
                     const SizedBox(height: 22),
-                    _sectionTitle('Podium', 'Les meilleurs participants', Icons.workspace_premium_rounded),
+                    _sectionTitle('Podium', 'Les meilleurs participants',
+                        Icons.workspace_premium_rounded),
                     _podium(),
                     const SizedBox(height: 23),
                     Row(
                       children: [
-                        const Icon(Icons.leaderboard_rounded, color: _mint, size: 21),
+                        const Icon(Icons.leaderboard_rounded,
+                            color: _mint, size: 21),
                         const SizedBox(width: 9),
                         const Expanded(
                           child: Text('Classement',
-                            style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w900)),
+                              style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w900)),
                         ),
                         Text('${_ranking.length} participant(s)',
-                          style: const TextStyle(color: _muted, fontSize: 11)),
+                            style:
+                                const TextStyle(color: _muted, fontSize: 11)),
                       ],
                     ),
                     const SizedBox(height: 13),
@@ -1278,10 +1375,12 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
                             Icon(Icons.groups_rounded, color: _mint, size: 38),
                             SizedBox(height: 10),
                             Text('Pas encore de classement',
-                              style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800)),
+                                style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.w800)),
                             SizedBox(height: 5),
                             Text('Invite tes amis a participer !',
-                              style: TextStyle(color: _muted, fontSize: 11)),
+                                style: TextStyle(color: _muted, fontSize: 11)),
                           ],
                         ),
                       ),
