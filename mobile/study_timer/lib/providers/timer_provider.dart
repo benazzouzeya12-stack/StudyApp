@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../api.dart';
+import '../i18n.dart' show tr;
 import '../services/notification_service.dart';
 
 class TimerProvider extends ChangeNotifier {
@@ -315,8 +316,8 @@ class TimerProvider extends ChangeNotifier {
       if (elapsed < target) {
         await n.schedule(
           n.focusId,
-          'Objectif atteint !',
-          'Tu as etudie ${s['targetMinutes']} minutes. Bravo !',
+          tr('Objectif atteint !'),
+          tr('Tu as etudie ${s['targetMinutes']} minutes. Bravo !'),
           Duration(seconds: target - elapsed),
         );
       }
@@ -327,14 +328,14 @@ class TimerProvider extends ChangeNotifier {
         final workEnd = c * 1800 + 1500;
         final pauseEnd = (c + 1) * 1800;
         if (workEnd > elapsed && count < 16) {
-          await n.schedule(id++, 'Pause !',
-              '25 minutes de travail terminees. Repose-toi 5 minutes.',
+          await n.schedule(id++, tr('Pause !'),
+              tr('25 minutes de travail terminees. Repose-toi 5 minutes.'),
               Duration(seconds: workEnd - elapsed));
           count++;
         }
         if (pauseEnd > elapsed && count < 16) {
-          await n.schedule(id++, 'Au travail !',
-              'Pause terminee, on reprend.',
+          await n.schedule(id++, tr('Au travail !'),
+              tr('Pause terminee, on reprend.'),
               Duration(seconds: pauseEnd - elapsed));
           count++;
         }
@@ -373,4 +374,5 @@ class TimerProvider extends ChangeNotifier {
     super.dispose();
   }
 }
+
 

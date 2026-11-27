@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import '../i18n.dart';
 import 'package:flutter/services.dart';
 import '../api.dart';
 
@@ -531,3 +532,4 @@ class _ChallengeDetailScreenState extends State<ChallengeDetailScreen> {
     );
   }
 }
+

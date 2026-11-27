@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import '../i18n.dart';
 import '../api.dart';
 
 class PrivacySection extends StatefulWidget {
@@ -92,3 +93,4 @@ class _PrivacySectionState extends State<PrivacySection> {
     );
   }
 }
+

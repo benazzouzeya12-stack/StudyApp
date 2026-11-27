@@ -1,5 +1,6 @@
 ﻿import 'package:fl_chart/fl_chart.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import '../i18n.dart';
 import '../api.dart';
 
 class StatsScreen extends StatefulWidget {
@@ -95,7 +96,7 @@ class _StatsScreenState extends State<StatsScreen> {
   Widget _barChart(List days) {
     final mins = days.map((d) => _int(d['seconds']) / 60.0).toList();
     final maxV = mins.fold<double>(0, (a, b) => a > b ? a : b);
-    const labels = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
+    final labels = tr('DAYS').split(',');
     final primary = Theme.of(context).colorScheme.primary;
     return SizedBox(
       height: 180,
@@ -248,3 +249,5 @@ class _StatsScreenState extends State<StatsScreen> {
     );
   }
 }
+
+

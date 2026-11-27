@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import '../i18n.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 import '../providers/theme_provider.dart';
@@ -60,6 +61,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   Widget build(BuildContext context) {
     final u = context.watch<AuthProvider>().user!;
     final theme = context.watch<ThemeProvider>();
+    final lang = context.watch<AppLang>();
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(
       appBar: AppBar(title: const Text('Mon profil')),
@@ -134,6 +136,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     const SizedBox(height: 28),
                     const PrivacySection(),
                     const SizedBox(height: 28),
+                    Text('Langue', style: Theme.of(context).textTheme.titleMedium),
+                    const SizedBox(height: 8),
+                    SegmentedButton<String>(
+                      segments: const [
+                        ButtonSegment(value: 'fr', label: Text('Francais')),
+                        ButtonSegment(value: 'en', label: Text('English')),
+                        ButtonSegment(value: 'ar', label: Text('\u0627\u0644\u0639\u0631\u0628\u064A\u0629')),
+                      ],
+                      selected: {lang.code},
+                      onSelectionChanged: (s) => lang.set(s.first),
+                    ),
+                    const SizedBox(height: 28),
                     Text('Apparence',
                         style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 8),
@@ -180,4 +194,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 }
+
+
 

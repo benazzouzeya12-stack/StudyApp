@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import '../i18n.dart';
 import 'package:provider/provider.dart';
 import '../api.dart';
 import '../providers/timer_provider.dart';
@@ -483,3 +484,4 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
     );
   }
 }
+
