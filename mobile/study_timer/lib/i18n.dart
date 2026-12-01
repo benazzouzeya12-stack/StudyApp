@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' as m;
+﻿import 'package:flutter/material.dart' as m;
 import 'package:flutter/material.dart'
     hide
         Text,
@@ -10,6 +10,7 @@ import 'package:flutter/material.dart'
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'i18n_data.dart';
+import 'i18n_extra.dart';
 
 String _lang = 'fr';
 final Map<String, String> _cache = {};
@@ -57,7 +58,7 @@ String _translate(String s) {
 }
 
 // Traduit une phrase francaise vers la langue courante
-String tr(String s) {
+String _trBase(String s) {
   if (_lang == 'fr') return s == 'DAYS' ? 'L,M,M,J,V,S,D' : s;
   if (s == 'DAYS') {
     return _lang == 'ar'
@@ -137,6 +138,7 @@ class TextField extends StatelessWidget {
   final int? maxLength;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onSubmitted;
+  final Color? cursorColor;
   final TextStyle? style;
   final ValueChanged<String>? onChanged;
   final VoidCallback? onTap;
@@ -153,6 +155,7 @@ class TextField extends StatelessWidget {
     this.maxLength,
     this.textInputAction,
     this.onSubmitted,
+    this.cursorColor,
     this.style,
     this.onChanged,
     this.onTap,
@@ -171,6 +174,7 @@ class TextField extends StatelessWidget {
         maxLength: maxLength,
         textInputAction: textInputAction,
         onSubmitted: onSubmitted,
+        cursorColor: cursorColor,
         style: style,
         onChanged: onChanged,
         onTap: onTap,
@@ -190,6 +194,7 @@ class TextFormField extends StatelessWidget {
   final int? maxLength;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onFieldSubmitted;
+  final Color? cursorColor;
   final TextStyle? style;
   final ValueChanged<String>? onChanged;
   final VoidCallback? onTap;
@@ -207,6 +212,7 @@ class TextFormField extends StatelessWidget {
     this.maxLength,
     this.textInputAction,
     this.onFieldSubmitted,
+    this.cursorColor,
     this.style,
     this.onChanged,
     this.onTap,
@@ -233,6 +239,7 @@ class TextFormField extends StatelessWidget {
       maxLength: maxLength,
       textInputAction: textInputAction,
       onFieldSubmitted: onFieldSubmitted,
+      cursorColor: cursorColor,
       style: style,
       onChanged: onChanged,
       onTap: onTap,
@@ -335,3 +342,8 @@ class LangMenu extends StatelessWidget {
     );
   }
 }
+
+
+
+String tr(String s) => trExtra(s, _lang) ?? _trBase(s);
+

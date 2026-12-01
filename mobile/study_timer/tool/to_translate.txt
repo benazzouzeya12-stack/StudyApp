@@ -1,0 +1,395 @@
+﻿$_hidden ami(s) gardent leurs statistiques privées.
+${(_int(subjects[i][
+${(a.volume * 100).round()}%
+${_int(s[
+${_items.length}
+${_participants.length} membres
+${_ranking.length} participant(s)
+${_top.length} étudiants
+${_two(_date.day)}/${_two(_date.month)}/${_date.year}
+${_two(_selected.day)}/${_two(_selected.month)}/${_selected.year}
+${_two(_time.hour)}:${_two(_time.minute)}
+${_two(d.day)}/${_two(d.month)} ${_two(d.hour)}:${_two(d.minute)}
+${_two(d.day)}/${_two(d.month)}/${d.year}
+${_two(d.hour)}:${_two(d.minute)}
+${_two(m)}:${_two(sec)}
+${100 - inLevel} XP pour le niveau ${level + 1}
+${current > safeRequired ? safeRequired : current} / $safeRequired $unit
+${day.length}
+${day.length} tâche(s) programmée(s)
+${friend[
+${friends.length} ami(s) dans votre réseau
+${h}h ${m}min
+${kSounds.length} ambiances
+${late.length}
+${late.length} tâche(s) nécessitent votre attention
+${m ~/ 60}h ${m % 60}min
+${minutes ~/ 60}h ${minutes % 60}min
+${open.length}
+${rod.toY.round()} min
+${t.pendingCount} action(s) en attente de synchronisation
+${task[
+${upcoming.length} tâche(s) à réaliser
+${user[
+$active
+$completed
+$count participant(s)
+$earnedCount
+$firstName ${u[
+$h:${_two(m)}:${_two(sec)}
+$inLevel / 100 XP
+$level
+$lockedCount
+$m min
+$minutes min
+$minutes min étudiées (+$minutes XP)
+$participants
+$rank
+$remaining XP to next level
+$spent/$estimated min
+$totalCount
+$username (moi)
+$username${p[
+$xp
+$xp XP
+$xp XP au total
+@$username
+] == true ?
+] as num).toInt())}
+]) * 100 / total).round()}%
+])} au ${_fmtDate(c[
+])} days
+]}  •  ${_date(h[
+]} (moi)
+]} de vos amis ?
+]} min
+]} min\n
+]} XP)
+]} XP\n\n
+]}/$action
+]}/accept
+]}/decline
+]}/join
+]}/stats
++$xpReward XP
+25 min de travail, puis 5 min de pause.
+7 derniers jours : ${d[
+À débloquer
+À faire
+À venir
+ABC123
+Achieve
+Achievements
+Actifs
+Active
+Actualiser
+Actualiser les badges
+Actuellement visible par : $_visibilityLabel
+All
+All your sessions
+Already have an account?
+Ami ajouté !
+Ami supprimé
+Apparaître dans le classement
+Arrêt automatique
+Arrêter le son
+Au moins $goal min par jour pendant $days jours
+Aucun badge disponible
+Aucun challenge pour le moment
+Aucun utilisateur trouvé.
+Aucune demande
+Aucune invitation en attente
+Aucune salle pour le moment
+Aucune salle publique
+Aucune séance pour le moment.
+Aucune tâche à venir. Ajoutez un nouvel objectif pour continuer.
+Aucune tâche programmée pour cette date.
+Aujourd’hui : ${_dur((p[
+Average
+Badge
+Bibliothèque sonore
+Ce champ est obligatoire
+Ce mois
+Cette semaine
+Challenge
+Chaque effort mérite une récompense.
+Chaque petite étape vous rapproche de la réussite.
+Cherchez des utilisateurs et invitez-les à rejoindre votre cercle.
+Choisir une matière
+Choisis la langue de ton application.
+Choisis qui peut consulter tes statistiques et ta progression.
+Choisis ton mode de defi
+Choisis ton prochain objectif
+Choisis un titre motivant
+Choisissez une date pour voir vos tâches
+Choose a username
+CHOOSE YOUR MODE
+Chronomètre libre, sans objectif.
+CLASSEMENT
+Classement général
+Classement par temps d etude
+Classement selon le temps d etude total.
+Code
+Code (6 caractères)
+Code :
+Code copié
+Code de la salle
+Collection de badges
+Combien de jours va durer le challenge ?
+Communauté
+Compare your ranking with others
+Confidentialité
+Connect and study together
+CONSISTENCY
+Continue à étudier pour débloquer les récompenses.
+Copier
+Copier le code
+Country
+CREATE ACCOUNT
+Crée un espace calme et concentre-toi sur tes objectifs.
+Cree-en un ou rejoins-en un avec un code.
+Créer
+Creer un defi
+Créer une salle
+Current level
+Daily progress
+Date
+Date et heure
+DAYS
+Décide si ton profil apparaît dans le classement des étudiants.
+Déconnexion
+Découvre les meilleurs et dépasse tes limites.
+Defie-toi et progresse avec les autres.
+Defie-toi, depasse tes limites et progresse avec tes amis.
+Definis le nombre de minutes
+Demandes ($pending)
+Demandes envoyées
+Demandes reçues
+Don't have an account?
+Du ${_fmtDate(c[
+Duree
+Durée estimée
+Écris un message...
+Écrivez au moins 2 caractères.
+Email address
+En attente de réponse
+EN COURS
+En étude
+Enregistrement...
+Enregistrer la tâche
+Enter a valid email
+Enter your first name
+Enter your last name
+Enter your password
+en-tete de l
+Entre $min et $max
+Entrez une durée entre 1 et 720 minutes
+Envoyée
+Étudiant
+Étudiées
+Étudier
+Every minute you invest today brings you closer to your goals.
+Everything you need in one place.
+Ex : 45
+Ex : Réviser le chapitre 3
+Ex: Study Week Challenge
+example@email.com
+Exemple : TN
+EXPÉRIENCE
+Explorer les challenges
+FIRST_STEP
+Fixe un objectif et invite tes amis.
+FOCUS_MASTER
+Général
+Gère les informations de ton compte.
+Hello, $firstName!
+Heure
+Impossible de charger le classement
+Impossible de démarrer la séance.
+Informations personnelles
+Invitation annulée
+Invite tes amis a participer !
+Journée libre
+KEEP GOING. EVERY MINUTE COUNTS.
+Keep growing, one session at a time.
+Keep it going!
+Lance la conversation avec ton groupe !
+Lance ton defi !
+Last 7 Days
+last7Days
+LE CLASSEMENT
+Le classement est vide
+Le premier a atteindre l objectif gagne.
+Le son s’arrêtera à ${_two(a.sleepAt!.hour)}:${_two(a.sleepAt!.minute)}
+Les invitations que vous envoyez apparaîtront ici.
+Les meilleurs participants
+Les personnes qui souhaitent vous ajouter
+Les salles publiques disponibles apparaîtront ici.
+Les tâches que vous terminez apparaîtront dans cette section.
+Level $level
+Level progress
+Logout
+MADE FOR YOUR BEST SELF  âœ¦
+MAKE IT\nHAPPEN.
+Manage your personal information
+Matière
+Membres (${_participants.length})
+Minimum 6 characters
+Modifier la tâche
+My Profile
+NIGHT_OWL
+Niv. ${p[
+NIVEAU
+Niveau ${d[
+Niveau ${f[
+Niveau ${u[
+Niveau ${user[
+Niveau $level
+No activity yet.
+No validated sessions yet.
+Nom du challenge
+Not counted
+Nouveau badge : $text
+Nouvelle matière
+Nouvelle tâche
+Objectif : ${s[
+Objectif : $goal minutes
+Obtenu ! (+$xpReward XP)
+Obtenus
+Options
+Organisez vos objectifs.
+Organisez votre prochaine séance.
+Organize your tasks and calendar
+OVERVIEW
+Participant
+Pas encore classé
+Pas encore de classement
+Pas encore de classement.
+Pas encore de messages
+Pas encore de séance validée.
+Pause bien méritée
+Paused
+Pays
+Per session
+Personnalise le thème de ton espace.
+Personne n’a encore étudié sur ${_periodLabel.toLowerCase()}.
+Planifiez. Concentrez-vous. Réussissez.
+Podium
+Premier a atteindre $goal min
+Prénom
+Priorité
+Private
+Profil mis à jour
+Profile
+Programme la fin de ton ambiance.
+Progress
+Progression du niveau
+Propriétaire
+Qui est le\\nmeilleur étudiant ?
+Quick access
+Rain, forest, white noise and more
+Ready for a challenge?
+READY TO FOCUS
+Recent Sessions
+Rechercher un pseudonyme...
+Réessayer
+Refresh
+Rejoignez d’autres étudiants et progressez ensemble.
+Rejoindre une salle
+Required
+Reviens après ta prochaine session !
+Salle privée
+Sans matière
+Séance non comptée
+Séance validée !
+Séances : ${d[
+SESSION DURATION
+SIGN IN
+Sign Up
+Small steps every day lead to big results.
+Sois le premier à apparaître ici ! 🚀
+Sounds & Ambience
+Start focusing
+Start your productivity journey today.
+Stay consistent. Your future self will thank you!
+STAY FOCUSED
+Stay focused. Reach your goals.
+Student
+STUDY APP  •  FOCUS MODE
+STUDY APP  •  TON ESPACE PERSONNEL
+STUDY CHAMPIONS
+Study Distribution
+Study Planner
+Study sessions
+Study Streak
+Study Timer
+STUDY TOGETHER
+Study with others and chat live
+STUDY_CHAMPION
+Supprimer cet ami ?
+Supprimer cette tâche ?
+Ta position : #$rank
+Tâche supprimée
+Tâches terminées
+Temps étudié
+Temps total : ${_fmt(elapsed)}
+Temps total : ${d[
+Terminée
+Terminées
+Terminer la séance ?
+Termines
+Tes préférences sont enregistrées automatiquement après chaque modification.
+Time spent on each subject
+Titre de la tâche
+Today's Study
+TON CLASSEMENT
+Ton nom
+Ton prénom
+Ton profil est masqué du classement.
+Ton profil est visible dans le classement.
+TOP 3
+TOP PERFORMERS
+Total study time this week
+Total Time
+Total XP
+Tous
+Tous vos objectifs accomplis
+Tout est sous contrôle !
+Tout le temps
+Track your progress and improve.
+Travail · Cycle ${elapsed ~/ _cycleSeconds + 1}
+Trouve ton ambiance
+Trouver des amis
+Tu contrôles tes informations
+Tu n’es dans aucune salle.\nCrée-en une ou rejoins une salle avec un code.
+Tu ne seras plus membre de cette salle.
+Type de challenge
+Un nouvel objectif
+Une erreur est survenue
+Une séance de moins d’1 minute n’est pas comptée.
+Une séance est déjà en cours (onglet Timer).
+Utilisateur introuvable
+Validated
+Visibilité des statistiques
+Voir details
+Vos invitations en attente
+Votre calendrier
+Votre progression commence ici
+Votre réseau commence ici
+Votre réseau d’apprentissage
+Voulez-vous supprimer "${task[
+Voulez-vous supprimer ${friend[
+Vous
+Vous êtes à jour ! Les nouvelles invitations apparaîtront ici.
+Weekly activity
+Welcome back!
+Your country (optional)
+Your latest study activities
+YOUR LEVEL
+Your next productive session starts here.
+Your progress
+Your Statistics
+YOUR STUDY PLAN
+Your study time over the last 7 days
+YOUR SUBJECT
+YOUR TIME. YOUR GOALS. YOUR SUCCESS.

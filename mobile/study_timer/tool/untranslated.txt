@@ -1,0 +1,421 @@
+﻿app_theme.dart           en-tete de l
+badges_screen.dart       ${100 - inLevel} XP pour le niveau ${level + 1}
+badges_screen.dart       ${current > safeRequired ? safeRequired : current} / $safeRequired $unit
+badges_screen.dart       $earnedCount
+badges_screen.dart       $inLevel / 100 XP
+badges_screen.dart       $lockedCount
+badges_screen.dart       $totalCount
+badges_screen.dart       $xp XP au total
+badges_screen.dart       ]} XP)
+badges_screen.dart       +$xpReward XP
+badges_screen.dart       À débloquer
+badges_screen.dart       Achievements
+badges_screen.dart       Actualiser les badges
+badges_screen.dart       Aucun badge disponible
+badges_screen.dart       Badge
+badges_screen.dart       Chaque effort mérite une récompense.
+badges_screen.dart       Collection de badges
+badges_screen.dart       CONSISTENCY
+badges_screen.dart       Continue à étudier pour débloquer les récompenses.
+badges_screen.dart       FIRST_STEP
+badges_screen.dart       FOCUS_MASTER
+badges_screen.dart       NIGHT_OWL
+badges_screen.dart       Niveau $level
+badges_screen.dart       Nouveau badge : $text
+badges_screen.dart       Obtenu ! (+$xpReward XP)
+badges_screen.dart       Obtenus
+badges_screen.dart       Progression du niveau
+badges_screen.dart       Reviens après ta prochaine session !
+badges_screen.dart       STUDY_CHAMPION
+badges_screen.dart       Utilisateur introuvable
+badges_screen.dart       YOUR LEVEL
+challenges_screen.dart   ${_items.length}
+challenges_screen.dart   ${_ranking.length} participant(s)
+challenges_screen.dart   ${_two(d.day)}/${_two(d.month)}/${d.year}
+challenges_screen.dart   $active
+challenges_screen.dart   $count participant(s)
+challenges_screen.dart   $participants
+challenges_screen.dart   $rank
+challenges_screen.dart   $username (moi)
+challenges_screen.dart   ])} au ${_fmtDate(c[
+challenges_screen.dart   ]} min
+challenges_screen.dart   ABC123
+challenges_screen.dart   Actifs
+challenges_screen.dart   Active
+challenges_screen.dart   All
+challenges_screen.dart   Au moins $goal min par jour pendant $days jours
+challenges_screen.dart   Aucun challenge pour le moment
+challenges_screen.dart   Challenge
+challenges_screen.dart   Choisis ton mode de defi
+challenges_screen.dart   Choisis ton prochain objectif
+challenges_screen.dart   Choisis un titre motivant
+challenges_screen.dart   Classement par temps d etude
+challenges_screen.dart   Classement selon le temps d etude total.
+challenges_screen.dart   Code
+challenges_screen.dart   Code : 
+challenges_screen.dart   Combien de jours va durer le challenge ?
+challenges_screen.dart   Copier
+challenges_screen.dart   Cree-en un ou rejoins-en un avec un code.
+challenges_screen.dart   Creer un defi
+challenges_screen.dart   Defie-toi et progresse avec les autres.
+challenges_screen.dart   Defie-toi, depasse tes limites et progresse avec tes amis.
+challenges_screen.dart   Definis le nombre de minutes
+challenges_screen.dart   Du ${_fmtDate(c[
+challenges_screen.dart   Duree
+challenges_screen.dart   Entre $min et $max
+challenges_screen.dart   Ex: Study Week Challenge
+challenges_screen.dart   Explorer les challenges
+challenges_screen.dart   Fixe un objectif et invite tes amis.
+challenges_screen.dart   Invite tes amis a participer !
+challenges_screen.dart   Lance ton defi !
+challenges_screen.dart   Le premier a atteindre l objectif gagne.
+challenges_screen.dart   Les meilleurs participants
+challenges_screen.dart   Nom du challenge
+challenges_screen.dart   Objectif : $goal minutes
+challenges_screen.dart   Participant
+challenges_screen.dart   Pas encore de classement
+challenges_screen.dart   Podium
+challenges_screen.dart   Premier a atteindre $goal min
+challenges_screen.dart   Ready for a challenge?
+challenges_screen.dart   STUDY TOGETHER
+challenges_screen.dart   Termines
+challenges_screen.dart   TOP PERFORMERS
+challenges_screen.dart   Tous
+challenges_screen.dart   Type de challenge
+challenges_screen.dart   Voir details
+friends_screen.dart      $_hidden ami(s) gardent leurs statistiques privées.
+friends_screen.dart      ${friend[
+friends_screen.dart      ${friends.length} ami(s) dans votre réseau
+friends_screen.dart      ${minutes ~/ 60}h ${minutes % 60}min
+friends_screen.dart      ${user[
+friends_screen.dart      $minutes min
+friends_screen.dart      ]} (moi)
+friends_screen.dart      ]} de vos amis ?
+friends_screen.dart      ]} min\n
+friends_screen.dart      ]} XP\n\n
+friends_screen.dart      ]}/accept
+friends_screen.dart      ]}/decline
+friends_screen.dart      ]}/stats
+friends_screen.dart      7 derniers jours : ${d[
+friends_screen.dart      Ami ajouté !
+friends_screen.dart      Ami supprimé
+friends_screen.dart      Aucun utilisateur trouvé.
+friends_screen.dart      Aucune demande
+friends_screen.dart      Aucune invitation en attente
+friends_screen.dart      Cherchez des utilisateurs et invitez-les à rejoindre votre cercle.
+friends_screen.dart      CLASSEMENT
+friends_screen.dart      Communauté
+friends_screen.dart      Demandes ($pending)
+friends_screen.dart      Demandes envoyées
+friends_screen.dart      Demandes reçues
+friends_screen.dart      Écrivez au moins 2 caractères.
+friends_screen.dart      En attente de réponse
+friends_screen.dart      Envoyée
+friends_screen.dart      Général
+friends_screen.dart      Invitation annulée
+friends_screen.dart      Les invitations que vous envoyez apparaîtront ici.
+friends_screen.dart      Les personnes qui souhaitent vous ajouter
+friends_screen.dart      Niveau ${d[
+friends_screen.dart      Niveau ${f[
+friends_screen.dart      Niveau ${u[
+friends_screen.dart      Niveau ${user[
+friends_screen.dart      Pas encore de classement.
+friends_screen.dart      Rechercher un pseudonyme...
+friends_screen.dart      Rejoignez d’autres étudiants et progressez ensemble.
+friends_screen.dart      Séances : ${d[
+friends_screen.dart      Supprimer cet ami ?
+friends_screen.dart      Temps total : ${d[
+friends_screen.dart      TOP 3
+friends_screen.dart      Trouver des amis
+friends_screen.dart      Vos invitations en attente
+friends_screen.dart      Votre réseau commence ici
+friends_screen.dart      Votre réseau d’apprentissage
+friends_screen.dart      Voulez-vous supprimer ${friend[
+friends_screen.dart      Vous
+friends_screen.dart      Vous êtes à jour ! Les nouvelles invitations apparaîtront ici.
+home_screen.dart         $level
+home_screen.dart         $remaining XP to next level
+home_screen.dart         $xp
+home_screen.dart         $xp XP
+home_screen.dart         Compare your ranking with others
+home_screen.dart         Connect and study together
+home_screen.dart         Current level
+home_screen.dart         Every minute you invest today brings you closer to your goals.
+home_screen.dart         Everything you need in one place.
+home_screen.dart         Hello, $firstName!
+home_screen.dart         Keep growing, one session at a time.
+home_screen.dart         Level $level
+home_screen.dart         Level progress
+home_screen.dart         Logout
+home_screen.dart         Manage your personal information
+home_screen.dart         My Profile
+home_screen.dart         Organize your tasks and calendar
+home_screen.dart         Profile
+home_screen.dart         Quick access
+home_screen.dart         Rain, forest, white noise and more
+home_screen.dart         READY TO FOCUS
+home_screen.dart         Sounds & Ambience
+home_screen.dart         Start focusing
+home_screen.dart         Stay consistent. Your future self will thank you!
+home_screen.dart         Student
+home_screen.dart         Study Planner
+home_screen.dart         STUDY TIMER
+home_screen.dart         Study with others and chat live
+home_screen.dart         Total XP
+home_screen.dart         YOUR LEVEL
+home_screen.dart         Your progress
+leaderboard_screen.dart  ${_top.length} étudiants
+leaderboard_screen.dart  ${h}h ${m}min
+leaderboard_screen.dart  $m min
+leaderboard_screen.dart  $username (moi)
+leaderboard_screen.dart  Actualiser
+leaderboard_screen.dart  Ce mois
+leaderboard_screen.dart  Cette semaine
+leaderboard_screen.dart  Découvre les meilleurs et dépasse tes limites.
+leaderboard_screen.dart  Étudiant
+leaderboard_screen.dart  Étudiées
+leaderboard_screen.dart  Général
+leaderboard_screen.dart  Impossible de charger le classement
+leaderboard_screen.dart  LE CLASSEMENT
+leaderboard_screen.dart  Le classement est vide
+leaderboard_screen.dart  Niveau $level
+leaderboard_screen.dart  Pas encore classé
+leaderboard_screen.dart  Personne n’a encore étudié sur ${_periodLabel.toLowerCase()}.
+leaderboard_screen.dart  Qui est le\\nmeilleur étudiant ?
+leaderboard_screen.dart  Réessayer
+leaderboard_screen.dart  Sois le premier à apparaître ici ! 🚀
+leaderboard_screen.dart  STUDY CHAMPIONS
+leaderboard_screen.dart  Ta position : #$rank
+leaderboard_screen.dart  Temps étudié
+leaderboard_screen.dart  TON CLASSEMENT
+leaderboard_screen.dart  TOP PERFORMERS
+leaderboard_screen.dart  Tout le temps
+login_screen.dart        Achieve
+login_screen.dart        Already have an account?
+login_screen.dart        Choose a username
+login_screen.dart        Country
+login_screen.dart        CREATE ACCOUNT
+login_screen.dart        Don't have an account?
+login_screen.dart        Email address
+login_screen.dart        Enter a valid email
+login_screen.dart        Enter your first name
+login_screen.dart        Enter your last name
+login_screen.dart        Enter your password
+login_screen.dart        example@email.com
+login_screen.dart        MADE FOR YOUR BEST SELF  âœ¦
+login_screen.dart        MAKE IT\nHAPPEN.
+login_screen.dart        Minimum 6 characters
+login_screen.dart        Progress
+login_screen.dart        Required
+login_screen.dart        SIGN IN
+login_screen.dart        Sign Up
+login_screen.dart        Small steps every day lead to big results.
+login_screen.dart        Start your productivity journey today.
+login_screen.dart        STAY FOCUSED
+login_screen.dart        STUDY TIMER
+login_screen.dart        Welcome back!
+login_screen.dart        Your country (optional)
+login_screen.dart        Your next productive session starts here.
+login_screen.dart        YOUR TIME. YOUR GOALS. YOUR SUCCESS.
+planner_screen.dart      ${_two(_date.day)}/${_two(_date.month)}/${_date.year}
+planner_screen.dart      ${_two(_selected.day)}/${_two(_selected.month)}/${_selected.year}
+planner_screen.dart      ${_two(_time.hour)}:${_two(_time.minute)}
+planner_screen.dart      ${_two(d.day)}/${_two(d.month)} ${_two(d.hour)}:${_two(d.minute)}
+planner_screen.dart      ${day.length}
+planner_screen.dart      ${day.length} tâche(s) programmée(s)
+planner_screen.dart      ${late.length}
+planner_screen.dart      ${late.length} tâche(s) nécessitent votre attention
+planner_screen.dart      ${open.length}
+planner_screen.dart      ${task[
+planner_screen.dart      ${upcoming.length} tâche(s) à réaliser
+planner_screen.dart      $completed
+planner_screen.dart      $spent/$estimated min
+planner_screen.dart      ]}/$action
+planner_screen.dart      À faire
+planner_screen.dart      À venir
+planner_screen.dart      Actualiser
+planner_screen.dart      Aucune tâche à venir. Ajoutez un nouvel objectif pour continuer.
+planner_screen.dart      Aucune tâche programmée pour cette date.
+planner_screen.dart      Ce champ est obligatoire
+planner_screen.dart      Chaque petite étape vous rapproche de la réussite.
+planner_screen.dart      Choisir une matière
+planner_screen.dart      Choisissez une date pour voir vos tâches
+planner_screen.dart      Date
+planner_screen.dart      Date et heure
+planner_screen.dart      Durée estimée
+planner_screen.dart      Enregistrement...
+planner_screen.dart      Enregistrer la tâche
+planner_screen.dart      Entrez une durée entre 1 et 720 minutes
+planner_screen.dart      Étudier
+planner_screen.dart      Ex : 45
+planner_screen.dart      Ex : Réviser le chapitre 3
+planner_screen.dart      Heure
+planner_screen.dart      Impossible de démarrer la séance.
+planner_screen.dart      Journée libre
+planner_screen.dart      Les tâches que vous terminez apparaîtront dans cette section.
+planner_screen.dart      Matière
+planner_screen.dart      Modifier la tâche
+planner_screen.dart      Nouvelle tâche
+planner_screen.dart      Options
+planner_screen.dart      Organisez vos objectifs.
+planner_screen.dart      Organisez votre prochaine séance.
+planner_screen.dart      Planifiez. Concentrez-vous. Réussissez.
+planner_screen.dart      Priorité
+planner_screen.dart      Sans matière
+planner_screen.dart      Supprimer cette tâche ?
+planner_screen.dart      Tâche supprimée
+planner_screen.dart      Tâches terminées
+planner_screen.dart      Terminée
+planner_screen.dart      Terminées
+planner_screen.dart      Titre de la tâche
+planner_screen.dart      Tous vos objectifs accomplis
+planner_screen.dart      Tout est sous contrôle !
+planner_screen.dart      Un nouvel objectif
+planner_screen.dart      Une séance est déjà en cours (onglet Timer).
+planner_screen.dart      Votre calendrier
+planner_screen.dart      Votre progression commence ici
+planner_screen.dart      Voulez-vous supprimer "${task[
+planner_screen.dart      YOUR STUDY PLAN
+privacy_section.dart     Actuellement visible par : $_visibilityLabel
+privacy_section.dart     Apparaître dans le classement
+privacy_section.dart     Choisis qui peut consulter tes statistiques et ta progression.
+privacy_section.dart     Classement général
+privacy_section.dart     Confidentialité
+privacy_section.dart     Décide si ton profil apparaît dans le classement des étudiants.
+privacy_section.dart     Private
+privacy_section.dart     Réessayer
+privacy_section.dart     Tes préférences sont enregistrées automatiquement après chaque modification.
+privacy_section.dart     Ton profil est masqué du classement.
+privacy_section.dart     Ton profil est visible dans le classement.
+privacy_section.dart     Tu contrôles tes informations
+privacy_section.dart     Visibilité des statistiques
+profile_screen.dart      $firstName ${u[
+profile_screen.dart      $xp XP
+profile_screen.dart      @$username
+profile_screen.dart      Choisis la langue de ton application.
+profile_screen.dart      Déconnexion
+profile_screen.dart      Enregistrement...
+profile_screen.dart      Exemple : TN
+profile_screen.dart      EXPÉRIENCE
+profile_screen.dart      Gère les informations de ton compte.
+profile_screen.dart      Informations personnelles
+profile_screen.dart      NIVEAU
+profile_screen.dart      Pays
+profile_screen.dart      Personnalise le thème de ton espace.
+profile_screen.dart      Prénom
+profile_screen.dart      Profil mis à jour
+profile_screen.dart      STUDY APP  •  TON ESPACE PERSONNEL
+profile_screen.dart      Ton nom
+profile_screen.dart      Ton prénom
+rooms_screen.dart        ${_participants.length} membres
+rooms_screen.dart        ${_two(d.hour)}:${_two(d.minute)}
+rooms_screen.dart        ${m ~/ 60}h ${m % 60}min
+rooms_screen.dart        $count participant(s)
+rooms_screen.dart        $m min
+rooms_screen.dart        $username${p[
+rooms_screen.dart        ] == true ? 
+rooms_screen.dart        ] as num).toInt())}
+rooms_screen.dart        ]}/join
+rooms_screen.dart        Aucune salle pour le moment
+rooms_screen.dart        Aucune salle publique
+rooms_screen.dart        Aujourd’hui : ${_dur((p[
+rooms_screen.dart        Code (6 caractères)
+rooms_screen.dart        Code copié
+rooms_screen.dart        Code de la salle
+rooms_screen.dart        Copier le code
+rooms_screen.dart        Créer
+rooms_screen.dart        Créer une salle
+rooms_screen.dart        Écris un message...
+rooms_screen.dart        En étude
+rooms_screen.dart        Lance la conversation avec ton groupe !
+rooms_screen.dart        Les salles publiques disponibles apparaîtront ici.
+rooms_screen.dart        Membres (${_participants.length})
+rooms_screen.dart        Niv. ${p[
+rooms_screen.dart        Pas encore de messages
+rooms_screen.dart        Paused
+rooms_screen.dart        Propriétaire
+rooms_screen.dart        Rejoindre une salle
+rooms_screen.dart        Salle privée
+rooms_screen.dart        Tu n’es dans aucune salle.\nCrée-en une ou rejoins une salle avec un code.
+rooms_screen.dart        Tu ne seras plus membre de cette salle.
+sounds_screen.dart       ${(a.volume * 100).round()}%
+sounds_screen.dart       ${kSounds.length} ambiances
+sounds_screen.dart       $m min
+sounds_screen.dart       Arrêt automatique
+sounds_screen.dart       Arrêter le son
+sounds_screen.dart       Bibliothèque sonore
+sounds_screen.dart       Crée un espace calme et concentre-toi sur tes objectifs.
+sounds_screen.dart       EN COURS
+sounds_screen.dart       Le son s’arrêtera à ${_two(a.sleepAt!.hour)}:${_two(a.sleepAt!.minute)}
+sounds_screen.dart       Programme la fin de ton ambiance.
+sounds_screen.dart       STUDY APP  •  FOCUS MODE
+sounds_screen.dart       Trouve ton ambiance
+stats_screen.dart        ${(_int(subjects[i][
+stats_screen.dart        ${_int(s[
+stats_screen.dart        ${_two(d.day)}/${_two(d.month)} ${_two(d.hour)}:${_two(d.minute)}
+stats_screen.dart        ${h}h ${m}min
+stats_screen.dart        ${rod.toY.round()} min
+stats_screen.dart        $m min
+stats_screen.dart        ]) * 100 / total).round()}%
+stats_screen.dart        ])} days
+stats_screen.dart        ]}  •  ${_date(h[
+stats_screen.dart        All your sessions
+stats_screen.dart        Aucune séance pour le moment.
+stats_screen.dart        Average
+stats_screen.dart        Daily progress
+stats_screen.dart        DAYS
+stats_screen.dart        KEEP GOING. EVERY MINUTE COUNTS.
+stats_screen.dart        Keep it going!
+stats_screen.dart        Last 7 Days
+stats_screen.dart        last7Days
+stats_screen.dart        No activity yet.
+stats_screen.dart        No validated sessions yet.
+stats_screen.dart        Not counted
+stats_screen.dart        OVERVIEW
+stats_screen.dart        Pas encore de séance validée.
+stats_screen.dart        Per session
+stats_screen.dart        Recent Sessions
+stats_screen.dart        Réessayer
+stats_screen.dart        Refresh
+stats_screen.dart        Study Distribution
+stats_screen.dart        Study sessions
+stats_screen.dart        Study Streak
+stats_screen.dart        Time spent on each subject
+stats_screen.dart        Today's Study
+stats_screen.dart        Total study time this week
+stats_screen.dart        Total Time
+stats_screen.dart        Track your progress and improve.
+stats_screen.dart        Une erreur est survenue
+stats_screen.dart        Validated
+stats_screen.dart        Weekly activity
+stats_screen.dart        Your latest study activities
+stats_screen.dart        Your Statistics
+stats_screen.dart        Your study time over the last 7 days
+timer_screen.dart        ${_two(m)}:${_two(sec)}
+timer_screen.dart        ${t.pendingCount} action(s) en attente de synchronisation
+timer_screen.dart        $h:${_two(m)}:${_two(sec)}
+timer_screen.dart        $m min
+timer_screen.dart        $minutes min étudiées (+$minutes XP)
+timer_screen.dart        ]} min
+timer_screen.dart        ]} XP)
+timer_screen.dart        25 min de travail, puis 5 min de pause.
+timer_screen.dart        CHOOSE YOUR MODE
+timer_screen.dart        Chronomètre libre, sans objectif.
+timer_screen.dart        Matière
+timer_screen.dart        Nouveau badge : $text
+timer_screen.dart        Nouvelle matière
+timer_screen.dart        Objectif : ${s[
+timer_screen.dart        Pause bien méritée
+timer_screen.dart        Sans matière
+timer_screen.dart        Séance non comptée
+timer_screen.dart        Séance validée !
+timer_screen.dart        SESSION DURATION
+timer_screen.dart        Start focusing
+timer_screen.dart        STAY FOCUSED
+timer_screen.dart        Stay focused. Reach your goals.
+timer_screen.dart        Study Timer
+timer_screen.dart        Temps total : ${_fmt(elapsed)}
+timer_screen.dart        Terminer la séance ?
+timer_screen.dart        Travail · Cycle ${elapsed ~/ _cycleSeconds + 1}
+timer_screen.dart        Une séance de moins d’1 minute n’est pas comptée.
+timer_screen.dart        YOUR SUBJECT

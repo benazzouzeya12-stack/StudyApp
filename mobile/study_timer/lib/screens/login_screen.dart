@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart' hide Text, TextField, TextFormField, DropdownButtonFormField, Tab, NavigationDestination;
+import '../i18n.dart';
 import 'package:provider/provider.dart';
 import '../providers/auth_provider.dart';
 
@@ -668,4 +669,5 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 }
+
 
